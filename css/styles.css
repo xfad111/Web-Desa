@@ -1922,6 +1922,12 @@ table.gov-table tbody tr:hover td {
   color: var(--brand-200);
 }
 
+.footer-kkn-credit {
+  margin-top: 4px;
+  font-weight: 500;
+  color: var(--gold-400, #fbbf24);
+}
+
 /* --- 15. RESPONSIVE BREAKPOINTS (MULTI-DEVICE COMPATIBILITY) --- */
 
 /* Laptop / Medium Desktop Adjustments (993px - 1200px) */
