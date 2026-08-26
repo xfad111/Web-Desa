@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
   <title>Sistem Informasi Desa Ngawen — Kec. Muntilan, Kab. Magelang</title>
   <meta name="description"
-    content="Portal Resmi Informasi Profil Desa, Pemerintahan, Potensi Wisata & Budaya, Kemasyarakatan, dan Geografis Wilayah Desa Ngawen, Kecamatan Muntilan, Kabupaten Magelang.">
+    content="Portal Resmi Sistem Informasi Desa Ngawen, Kecamatan Muntilan, Kabupaten Magelang — Profil desa, kependudukan 4.153 jiwa, 10 dusun, potensi Candi Ngawen & Desa Wisata, layanan publik online warga.">
   <meta name="theme-color" content="#0f3822">
 
   <!-- Open Graph / Social Media Meta -->
@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://desangawen.magelangkab.go.id/">
   <meta property="og:title" content="Sistem Informasi Desa Ngawen — Muntilan, Magelang">
   <meta property="og:description"
-    content="Portal Resmi Profil Desa, Candi Ngawen, Pemerintahan, Potensi Agrowisata, dan Layanan Informasi Digital.">
+    content="Portal Resmi Profil Desa Ngawen: 4.153 jiwa, 10 dusun, Candi Ngawen warisan Wangsa Syailendra, Desa Wisata, program stunting, bank sampah, pemerintahan transparan.">
   <meta property="og:image" content="assets/candi.png">
 
   <!-- Favicon SVG -->
@@ -29,6 +29,25 @@
 
   <!-- Main Professional Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Chart.js Script Library -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Early Theme Bootstrap (prevents white screen flash) -->
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('desa_theme');
+      if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else if (savedTheme === 'light') {
+        document.documentElement.setAttribute('data-theme', 'light');
+      } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
 </head>
 
 <body>
@@ -64,6 +83,9 @@
       <button class="nav-tab-btn" data-target="sec-wilayah">
         <i class="fa-solid fa-map-location-dot"></i> Wilayah &amp; Lahan
       </button>
+      <a href="berita.html" class="nav-tab-btn">
+        <i class="fa-solid fa-newspaper"></i> Berita &amp; Pengumuman
+      </a>
     </div>
 
     <div class="mobile-drawer-footer">
@@ -100,6 +122,10 @@
             aria-label="Mode Gelap atau Terang">
             <i class="fa-solid fa-moon"></i>
           </button>
+          <a href="admin.html" class="a11y-btn" title="Portal Admin CMS"
+            style="text-decoration:none; padding:4px 10px; font-size:0.78rem; font-weight:700; background:var(--gold-400); color:#0f3822; border-radius:6px; margin-left:6px; display:inline-flex; align-items:center; gap:4px;">
+            <i class="fa-solid fa-user-gear"></i> Admin CMS
+          </a>
         </div>
       </div>
     </div>
@@ -112,7 +138,7 @@
     <div class="container nav-wrapper">
 
       <!-- Brand Identity -->
-      <div class="brand-identity">
+      <div class="brand-identity" id="brandHomeBtn" style="cursor: pointer;" title="Kembali ke Teratas (Profil Desa)">
         <div class="brand-logo-badge">
           <i class="fa-solid fa-mountain-sun"></i>
         </div>
@@ -142,6 +168,9 @@
         <button class="nav-tab-btn" data-target="sec-wilayah">
           <i class="fa-solid fa-map-location-dot"></i> Wilayah &amp; Lahan
         </button>
+        <a href="berita.html" class="nav-tab-btn">
+          <i class="fa-solid fa-newspaper"></i> Berita &amp; Pengumuman
+        </a>
       </nav>
 
       <div class="header-right-actions">
@@ -206,12 +235,12 @@
           <div class="hero-stats-row">
             <div class="hero-stat-card">
               <div class="hero-stat-icon"><i class="fa-solid fa-users"></i></div>
-              <div class="hero-stat-number">4.062</div>
+              <div class="hero-stat-number">4.153</div>
               <div class="hero-stat-label">Total Jiwa Penduduk</div>
             </div>
             <div class="hero-stat-card">
               <div class="hero-stat-icon"><i class="fa-solid fa-house-user"></i></div>
-              <div class="hero-stat-number">1.363</div>
+              <div class="hero-stat-number">1.370</div>
               <div class="hero-stat-label">Kepala Keluarga (KK)</div>
             </div>
             <div class="hero-stat-card">
@@ -240,7 +269,7 @@
           <div class="visi-card">
             <div class="visi-tag">VISI UTAMA DESA</div>
             <p class="visi-text">
-              "Terwujudnya Desa Ngawen yang Sejahtera dan Gerprestasi Gunaa menopang Desa Wisata"
+              "Terwujudnya Desa Ngawen yang Sejahtera dan Berprestasi guna Menopang Desa Wisata"
             </p>
           </div>
 
@@ -256,11 +285,11 @@
             </div>
             <div class="misi-item-card">
               <div class="misi-number">03</div>
-              <p>Menyelenggarakan birokrasi pemerintahan yang professional, bersih berakhlak dan berinovasi.</p>
+              <p>Menyelenggarakan birokrasi pemerintahan yang profesional, bersih, berakhlak, dan berinovasi.</p>
             </div>
             <div class="misi-item-card">
               <div class="misi-number">04</div>
-              <p>Meningkatkan pembangunan Infrastruktur berbasis pemerataan wilayah dan berwawasan lingkungan.</p>
+              <p>Meningkatkan pembangunan infrastruktur berbasis pemerataan wilayah dan berwawasan lingkungan.</p>
             </div>
             <div class="misi-item-card">
               <div class="misi-number">05</div>
@@ -268,7 +297,7 @@
             </div>
             <div class="misi-item-card">
               <div class="misi-number">06</div>
-              <p>Meningkatkan peranserta masyarakat dan stakeholer yang ada dalam mengembangkan Desa Wisata Ngawen.</p>
+              <p>Meningkatkan peran serta masyarakat dan stakeholder dalam mengembangkan Desa Wisata Ngawen.</p>
             </div>
           </div>
 
@@ -285,18 +314,18 @@
                 <div>
                   <div class="card-label"><i class="fa-solid fa-chart-pie" style="margin-right:6px;"></i> Kependudukan
                     Desa</div>
-                  <div class="total-number">4.062</div>
+                  <div class="total-number">4.153</div>
                   <div class="total-desc">Total Jiwa Terdaftar di Desa Ngawen</div>
                 </div>
 
                 <div class="gender-breakdown-row">
                   <div class="gender-box">
-                    <div class="gender-count">1.988</div>
+                    <div class="gender-count">2.033</div>
                     <div class="gender-label"><i class="fa-solid fa-mars"
                         style="color:var(--brand-200); margin-right:4px;"></i> Laki-laki</div>
                   </div>
                   <div class="gender-box">
-                    <div class="gender-count">2.074</div>
+                    <div class="gender-count">2.117</div>
                     <div class="gender-label"><i class="fa-solid fa-venus"
                         style="color:var(--gold-400); margin-right:4px;"></i> Perempuan</div>
                   </div>
@@ -330,7 +359,7 @@
                   <div class="admin-badge badge-4">04</div>
                   <div class="admin-info">
                     <div class="type">Kepala Keluarga</div>
-                    <div class="title">1.363 Kepala Keluarga (KK)</div>
+                    <div class="title">1.370 Kepala Keluarga (KK)</div>
                   </div>
                 </div>
               </div>
@@ -503,11 +532,11 @@
           <div class="kadus-grid-box" style="margin-bottom: 32px;">
             <div class="kadus-card">
               <div class="dusun-title">Kolokendang</div>
-              <div class="kadus-name">Joko Susetyo</div>
+              <div class="kadus-name">Joko Susetya</div>
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Citromenggalan</div>
-              <div class="kadus-name">Rohmad Basuki</div>
+              <div class="kadus-name">Rahmad Basuki</div>
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Clapar</div>
@@ -515,7 +544,7 @@
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Gejayan</div>
-              <div class="kadus-name">Rohmad Basuki</div>
+              <div class="kadus-name">Rahmad Basuki</div>
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Jetis</div>
@@ -531,7 +560,7 @@
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Kesaran</div>
-              <div class="kadus-name">Joko Susetyo</div>
+              <div class="kadus-name">Joko Susetya</div>
             </div>
             <div class="kadus-card">
               <div class="dusun-title">Nganten</div>
@@ -545,18 +574,18 @@
 
           <!-- Transparansi Cards -->
           <div class="grid-2col">
-            <div class="transparansi-card">
+            <div class="transparansi-card" data-modal="siskeudes" style="cursor: pointer;" title="Klik untuk membuka Transparansi APBDes Siskeudes">
               <div class="transparansi-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
               <div>
                 <h4>Siskeudes (Sistem Keuangan Desa)</h4>
-                <p>Pelaporan Anggaran Pendapatan dan Belanja Desa secara terbuka dan dapat diakses oleh publik.</p>
+                <p>Pelaporan Anggaran Pendapatan dan Belanja Desa secara terbuka dan dapat diakses publik. Klik untuk detail APBDes.</p>
               </div>
             </div>
-            <div class="transparansi-card">
+            <div class="transparansi-card" data-modal="jdih" style="cursor: pointer;" title="Klik untuk melihat Katalog Peraturan Desa">
               <div class="transparansi-icon amber"><i class="fa-solid fa-gavel"></i></div>
               <div>
                 <h4>JDIH Peraturan Desa</h4>
-                <p>Jaringan Dokumentasi dan Informasi Hukum untuk melihat dokumen Peraturan Desa (Perdes) terbaru.</p>
+                <p>Jaringan Dokumentasi dan Informasi Hukum untuk melihat dokumen Peraturan Desa (Perdes) terbaru. Klik untuk katalog.</p>
               </div>
             </div>
           </div>
@@ -651,8 +680,42 @@
                 Distribusi Ekonomi</div>
               <h4 style="font-size:1.05rem; font-weight:800; color:var(--slate-900); margin-bottom:12px;">Sebaran
                 Potensi Desa</h4>
-              <div class="chart-canvas-container">
+              <div class="chart-canvas-container" style="height:200px; min-height:180px; position:relative; display:flex; align-items:center; justify-content:center;">
                 <canvas id="potensiChart"></canvas>
+                <div class="standalone-donut-svg" style="width:100%; height:100%; min-height:180px; display:flex; align-items:center; justify-content:center; position:relative;">
+                  <svg viewBox="0 0 42 42" style="width:100%; height:100%; max-height:180px; transform: rotate(-90deg);">
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#22c55e" stroke-width="5" stroke-dasharray="40 60" stroke-dashoffset="0"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#f59e0b" stroke-width="5" stroke-dasharray="40 60" stroke-dashoffset="-40"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#0284c7" stroke-width="5" stroke-dasharray="20 80" stroke-dashoffset="-80"></circle>
+                  </svg>
+                  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center; pointer-events:none;">
+                    <div style="font-size:1.15rem; font-weight:800; color:var(--slate-900); line-height:1;">100%</div>
+                    <div style="font-size:0.68rem; font-weight:600; color:var(--slate-500); margin-top:2px;">Potensi Desa</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Breakdown List (High Contrast & Always Visible) -->
+              <div class="potensi-legend-list" id="potensiLegendList"
+                style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(34,197,94,0.12); border-radius:6px; border-left:3px solid #22c55e;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-landmark"
+                      style="color:#22c55e; margin-right:6px;"></i> Pariwisata &amp; Cagar Budaya</span>
+                  <span style="font-weight:800; color:#22c55e;">40%</span>
+                </div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(245,158,11,0.12); border-radius:6px; border-left:3px solid #f59e0b;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-wheat-awn"
+                      style="color:#f59e0b; margin-right:6px;"></i> Pertanian &amp; Agrowisata</span>
+                  <span style="font-weight:800; color:#f59e0b;">40%</span>
+                </div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(2,132,199,0.12); border-radius:6px; border-left:3px solid #0284c7;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-hammer"
+                      style="color:#0284c7; margin-right:6px;"></i> Kerajinan, Kuliner &amp; Transportasi</span>
+                  <span style="font-weight:800; color:#0284c7;">20%</span>
+                </div>
               </div>
             </div>
 
@@ -1058,26 +1121,113 @@
                 </div>
               </div>
 
-              <!-- Leaflet Map Container with Interactive Category Filter -->
+              <!-- Google Maps Embed — Tampilan Real Google Maps -->
               <div>
+                <!-- Header Peta -->
                 <div
-                  style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-                  <div style="font-size:0.8rem; font-weight:700; color:var(--slate-900);">
-                    <i class="fa-solid fa-map" style="color:var(--brand-700); margin-right:4px;"></i> Peta Interaktif
-                    Desa Ngawen
+                  style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                  <div
+                    style="font-size:0.8rem; font-weight:700; color:var(--slate-900); display:flex; align-items:center; gap:8px;">
+                    <i class="fa-brands fa-google" style="color:#4285F4; font-size:1rem;"></i>
+                    <span>Google Maps — Desa Ngawen, Kec. Muntilan</span>
+                    <a href="https://maps.app.goo.gl/sN8yUAfaAa3Qerc39" target="_blank" rel="noopener"
+                      style="font-size:0.72rem; color:#4285F4; background:rgba(66,133,244,0.1); padding:2px 8px; border-radius:12px; text-decoration:none; font-weight:600; border:1px solid rgba(66,133,244,0.2);">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i> Buka di Google Maps
+                    </a>
                   </div>
-                  <div class="map-filters" id="mapFilters">
-                    <button class="map-filter-btn active" data-filter="all"><i class="fa-solid fa-layer-group"></i>
-                      Semua</button>
-                    <button class="map-filter-btn" data-filter="wisata"><i class="fa-solid fa-landmark"></i>
-                      Wisata</button>
-                    <button class="map-filter-btn" data-filter="publik"><i class="fa-solid fa-building-columns"></i>
-                      Publik</button>
-                    <button class="map-filter-btn" data-filter="tani"><i class="fa-solid fa-wheat-awn"></i>
-                      Tani</button>
+                  <!-- Tab Switcher: Jalan / Satelit -->
+                  <div style="display:flex; gap:4px; background:#f1f5f9; padding:3px; border-radius:8px;">
+                    <button id="gmapTabJalan" onclick="switchGmapView('jalan')"
+                      style="font-size:0.72rem; font-weight:700; padding:4px 12px; border-radius:6px; border:none; cursor:pointer; background:#4285F4; color:#fff; transition:all 0.2s;">
+                      <i class="fa-solid fa-road"></i> Jalan
+                    </button>
+                    <button id="gmapTabSatelit" onclick="switchGmapView('satelit')"
+                      style="font-size:0.72rem; font-weight:700; padding:4px 12px; border-radius:6px; border:none; cursor:pointer; background:transparent; color:#64748b; transition:all 0.2s;">
+                      <i class="fa-solid fa-satellite"></i> Satelit
+                    </button>
                   </div>
                 </div>
-                <div id="map"></div>
+
+                <!-- Leaflet Interactive Map Container (Hidden Failsafe for Script Bindings) -->
+                <div id="map" style="display:none;"></div>
+
+                <!-- Google Maps iframe Embed -->
+                <div
+                  style="position:relative; border-radius:12px; overflow:hidden; border:1.5px solid #e2e8f0; box-shadow:0 4px 20px rgba(0,0,0,0.08);">
+                  <iframe id="gmapEmbed"
+                    src="https://maps.google.com/maps?q=Ngawen,+Kec.+Muntilan,+Kabupaten+Magelang,+Jawa+Tengah&t=m&z=15&ie=UTF8&iwloc=&output=embed"
+                    width="100%" height="400" style="display:block; border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="Peta Google Maps Desa Ngawen, Kec. Muntilan, Kabupaten Magelang"></iframe>
+                  <!-- Overlay badge -->
+                  <div
+                    style="position:absolute; bottom:8px; left:8px; background:rgba(255,255,255,0.92); backdrop-filter:blur(8px); padding:4px 10px; border-radius:20px; font-size:0.68rem; font-weight:700; color:#1e293b; border:1px solid rgba(255,255,255,0.8); box-shadow:0 2px 8px rgba(0,0,0,0.1); pointer-events:none;">
+                    <i class="fa-brands fa-google" style="color:#4285F4;"></i> Google Maps · Desa Ngawen
+                  </div>
+                </div>
+
+                <!-- Lokasi Penting Cards -->
+                <div style="margin-top:12px;">
+                  <div
+                    style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-500); margin-bottom:8px;">
+                    Lokasi Penting</div>
+                  <div class="lokasi-cards-grid" id="lokasiCards">
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.6010,110.2688" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="wisata">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#0f3822,#1b5e3a);"><i
+                          class="fa-solid fa-landmark"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">Situs Candi Ngawen</div>
+                        <div class="lokasi-card-cat">Wisata Budaya</div>
+                      </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.6029,110.2683" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="publik">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#b45309,#d97706);"><i
+                          class="fa-solid fa-building-columns"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">Balai Desa Ngawen</div>
+                        <div class="lokasi-card-cat">Pemerintahan</div>
+                      </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.6055,110.2645" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="tani">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#7c2d12,#ea580c);"><i
+                          class="fa-solid fa-hammer"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">Sentra Kerajinan Clapar</div>
+                        <div class="lokasi-card-cat">UMKM & Kerajinan</div>
+                      </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.6070,110.2720" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="wisata">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#0284c7,#0369a1);"><i
+                          class="fa-solid fa-water"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">River Tubing Blongkeng</div>
+                        <div class="lokasi-card-cat">Wisata Alam</div>
+                      </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.5995,110.2710" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="publik">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#475569,#334155);"><i
+                          class="fa-solid fa-utensils"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">Sentra Kuliner Jemunak</div>
+                        <div class="lokasi-card-cat">Kuliner Tradisional</div>
+                      </div>
+                    </a>
+                    <a href="https://www.google.com/maps/search/?api=1&query=-7.6035,110.2678" target="_blank"
+                      rel="noopener" class="lokasi-card-item" data-category="publik">
+                      <div class="lokasi-card-icon" style="background:linear-gradient(135deg,#dc2626,#ef4444);"><i
+                          class="fa-solid fa-hospital-user"></i></div>
+                      <div class="lokasi-card-info">
+                        <div class="lokasi-card-name">Posyandu / PKD Ngawen</div>
+                        <div class="lokasi-card-cat">Kesehatan</div>
+                      </div>
+                    </a>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -1095,10 +1245,50 @@
               <div
                 style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--brand-700); margin-bottom:4px;">
                 Tata Guna Lahan</div>
-              <h4 style="font-size:1.05rem; font-weight:800; color:var(--slate-900); margin-bottom:12px;">Persentase
-                Peruntukan Lahan</h4>
-              <div class="chart-canvas-container">
+              <h4 style="font-size:1.05rem; font-weight:800; margin-bottom:12px;">Persentase Peruntukan Lahan</h4>
+              <div class="chart-canvas-container" style="height:200px; min-height:180px; position:relative; display:flex; align-items:center; justify-content:center;">
                 <canvas id="landUseChart"></canvas>
+                <div class="standalone-donut-svg" style="width:100%; height:100%; min-height:180px; display:flex; align-items:center; justify-content:center; position:relative;">
+                  <svg viewBox="0 0 42 42" style="width:100%; height:100%; max-height:180px; transform: rotate(-90deg);">
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#22c55e" stroke-width="5" stroke-dasharray="68.2 31.8" stroke-dashoffset="0"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#fbbf24" stroke-width="5" stroke-dasharray="22.4 77.6" stroke-dashoffset="-68.2"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#0284c7" stroke-width="5" stroke-dasharray="6.1 93.9" stroke-dashoffset="-90.6"></circle>
+                    <circle cx="21" cy="21" r="15.91549430918954" fill="transparent" stroke="#94a3b8" stroke-width="5" stroke-dasharray="3.3 96.7" stroke-dashoffset="-96.7"></circle>
+                  </svg>
+                  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%); text-align:center; pointer-events:none;">
+                    <div style="font-size:1.15rem; font-weight:800; color:var(--slate-900); line-height:1;">48.36</div>
+                    <div style="font-size:0.68rem; font-weight:600; color:var(--slate-500); margin-top:2px;">Hektar</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Data Breakdown List (High Contrast & Always Visible) -->
+              <div class="land-use-legend-list" id="landUseLegendList"
+                style="margin-top:14px; display:flex; flex-direction:column; gap:8px;">
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(34,197,94,0.12); border-radius:6px; border-left:3px solid #22c55e;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-wheat-awn"
+                      style="color:#22c55e; margin-right:6px;"></i> Sawah &amp; Pertanian</span>
+                  <span style="font-weight:800; color:#22c55e;">68.2%</span>
+                </div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(251,191,36,0.12); border-radius:6px; border-left:3px solid #fbbf24;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-house-chimney"
+                      style="color:#fbbf24; margin-right:6px;"></i> Pemukiman Warga</span>
+                  <span style="font-weight:800; color:#f59e0b;">22.4%</span>
+                </div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(2,132,199,0.12); border-radius:6px; border-left:3px solid #0284c7;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-building"
+                      style="color:#0284c7; margin-right:6px;"></i> Fasilitas Umum &amp; Jalan</span>
+                  <span style="font-weight:800; color:#0284c7;">6.1%</span>
+                </div>
+                <div
+                  style="display:flex; align-items:center; justify-content:space-between; font-size:0.8rem; padding:6px 10px; background:rgba(148,163,184,0.12); border-radius:6px; border-left:3px solid #94a3b8;">
+                  <span style="font-weight:600;"><i class="fa-solid fa-tree"
+                      style="color:#94a3b8; margin-right:6px;"></i> Perkebunan &amp; Lainnya</span>
+                  <span style="font-weight:800; color:#94a3b8;">3.3%</span>
+                </div>
               </div>
             </div>
 
@@ -1106,27 +1296,26 @@
             <div class="land-use-hero-card">
               <div>
                 <div
-                  style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-200); margin-bottom:8px;">
+                  style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:#a7f3d0; margin-bottom:8px;">
                   Luas Wilayah Total</div>
                 <div class="big-area"><span class="counter-num" data-target="48.36">48.36</span> <span>Hektar</span>
                 </div>
-                <p style="font-size:0.85rem; color:var(--brand-200); margin-top:8px;">
+                <p style="font-size:0.85rem; color:#d1fae5; margin-top:8px; line-height:1.6;">
                   Kawasan terbagi efisien antara lahan persawahan irigasi teknis dan pemukiman warga.
                 </p>
               </div>
 
-              <div
-                style="display:grid; grid-template-columns:repeat(3, 1fr); gap:12px; padding-top:20px; border-top:1px solid rgba(255,255,255,0.15); margin-top:20px;">
+              <div class="land-use-stats-grid">
                 <div>
-                  <div style="font-size:0.7rem; font-weight:700; color:var(--brand-200);">KETINGGIAN</div>
+                  <div style="font-size:0.7rem; font-weight:700; color:#a7f3d0;">KETINGGIAN</div>
                   <div style="font-size:0.95rem; font-weight:800; color:#ffffff;">320 m dpl</div>
                 </div>
                 <div>
-                  <div style="font-size:0.7rem; font-weight:700; color:var(--brand-200);">KEPADATAN</div>
+                  <div style="font-size:0.7rem; font-weight:700; color:#a7f3d0;">KEPADATAN</div>
                   <div style="font-size:0.95rem; font-weight:800; color:#ffffff;">138.9/Ha</div>
                 </div>
                 <div>
-                  <div style="font-size:0.7rem; font-weight:700; color:var(--brand-200);">IRIGASI</div>
+                  <div style="font-size:0.7rem; font-weight:700; color:#a7f3d0;">IRIGASI</div>
                   <div style="font-size:0.95rem; font-weight:800; color:#ffffff;">Teknis</div>
                 </div>
               </div>
@@ -1140,29 +1329,280 @@
            ASPIRASI & LAYANAN PENGADUAN WARGA BANNER
            ===================================================== -->
       <section class="aspirasi-banner-card">
-        <div class="aspirasi-content">
-          <div class="aspirasi-tag"><i class="fa-solid fa-bullhorn"></i> Layanan Transparansi Warga</div>
-          <h3>Aspirasi &amp; Pengaduan Online Desa Ngawen</h3>
-          <p>Sampaikan kritik, saran, atau laporan seputar pelayanan desa dan fasilitas publik secara cepat dan rahasia.
-          </p>
+        <div class="aspirasi-banner-top">
+          <div class="aspirasi-content">
+            <div class="aspirasi-tag"><i class="fa-solid fa-bullhorn"></i> Layanan Transparansi Warga</div>
+            <h3>Aspirasi &amp; Pengaduan Online Desa Ngawen</h3>
+            <p>Sampaikan kritik, saran, atau laporan seputar pelayanan desa dan fasilitas publik secara cepat, transparan,
+              dan dapat dilacak status penanganannya.</p>
+          </div>
+          <div class="aspirasi-actions-wrap">
+            <button class="btn-aspirasi-trigger" id="openPengaduanBtn">
+              <i class="fa-solid fa-paper-plane"></i> Buat Laporan Warga
+            </button>
+            <button class="btn-aspirasi-trigger" id="openCekStatusBtn"
+              style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);">
+              <i class="fa-solid fa-magnifying-glass"></i> Cek Status Laporan
+            </button>
+            <button class="btn-aspirasi-trigger" id="openLayananSuratBtn"
+              style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);">
+              <i class="fa-solid fa-file-signature"></i> Syarat Surat Digital
+            </button>
+            <button class="btn-aspirasi-trigger" id="openPermohonanSuratBtn"
+              style="background: var(--gold-400); color: #0f3822; font-weight: 700;">
+              <i class="fa-solid fa-file-invoice"></i> Permohonan Surat Online
+            </button>
+          </div>
         </div>
-        <button class="btn-aspirasi-trigger" id="openPengaduanBtn">
-          <i class="fa-solid fa-paper-plane"></i> Kirim Aspirasi / Laporan
-        </button>
+
+        <!-- Aduan Online Direct WA Pill Buttons -->
+        <div class="aduan-wa-wrap">
+          <div class="aduan-wa-label"><i class="fa-solid fa-headset"></i> Aduan Online — Hubungi Langsung via WhatsApp</div>
+          <div class="aduan-wa-pills-row">
+            <!-- Posbankum -->
+            <a href="https://wa.me/6283149851094?text=Assalamualaikum%2C%20saya%20ingin%20menyampaikan%20aduan%20terkait%20Pos%20Bantuan%20Hukum%20Desa%20Ngawen."
+              target="_blank" rel="noopener" class="aduan-pill aduan-pill--green" data-custom-wa="true" id="wa-posbankum">
+              <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:1rem;"></i>
+              <span>Posbankum: <strong>+62 831-4985-1094</strong> (Yuli / Handoko)</span>
+            </a>
+            <!-- Desa Wisata -->
+            <a href="https://wa.me/6287834485779?text=Assalamualaikum%2C%20saya%20ingin%20menyampaikan%20aduan%20terkait%20Desa%20Wisata%20Ngawen."
+              target="_blank" rel="noopener" class="aduan-pill aduan-pill--blue" data-custom-wa="true" id="wa-desawisata">
+              <i class="fa-brands fa-whatsapp" style="color:#0284c7; font-size:1rem;"></i>
+              <span>Desa Wisata: <strong>+62 878-3448-5779</strong> (Titik N)</span>
+            </a>
+            <!-- Ambulans Desa -->
+            <a href="https://wa.me/6285298777565?text=Assalamualaikum%2C%20saya%20membutuhkan%20layanan%20Ambulans%20Desa%20Ngawen."
+              target="_blank" rel="noopener" class="aduan-pill aduan-pill--purple" data-custom-wa="true" id="wa-ambulans">
+              <i class="fa-brands fa-whatsapp" style="color:#e1306c; font-size:1rem;"></i>
+              <span>Ambulans Desa: <strong>+62 852-9877-7565</strong> (Rosad U)</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Real-time Sync Indicator Toast -->
+      <div id="liveSyncToast"
+        style="position:fixed; bottom:20px; left:20px; z-index:9999; background:rgba(15, 56, 34, 0.94); color:#ffffff; backdrop-filter:blur(8px); padding:8px 16px; border-radius:30px; font-size:0.8rem; font-weight:700; box-shadow:0 6px 20px rgba(0,0,0,0.25); display:none; align-items:center; gap:8px; border:1px solid rgba(251,191,36,0.6);">
+        <i class="fa-solid fa-bolt" style="color:#fbbf24; font-size:0.95rem;"></i>
+        <span>Data Website Diperbarui Live!</span>
+      </div>
+
+      <!-- =====================================================
+           SECTION: BERITA & PENGUMUMAN DESA
+           ===================================================== -->
+      <section id="sec-berita" class="page-section content-section">
+        <div class="section-header-strip">
+          <div class="section-eyebrow"><i class="fa-solid fa-newspaper"></i> Warta Desa</div>
+          <h2 class="section-main-title">Berita &amp; Pengumuman Desa Ngawen</h2>
+          <p class="section-subtitle">Ikuti perkembangan terkini, program kerja, dan kegiatan resmi Pemerintah Desa
+            Ngawen.</p>
+        </div>
+
+        <!-- Search & Filter Bar -->
+        <div class="berita-controls-bar">
+          <div class="berita-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="beritaSearchInput" placeholder="Cari berita, topik, atau kata kunci..."
+              autocomplete="off">
+          </div>
+          <div class="berita-filter-pills" id="beritaFilterPills">
+            <button class="berita-filter-pill active" data-filter="Semua">Semua</button>
+            <button class="berita-filter-pill" data-filter="Prestasi"><i class="fa-solid fa-trophy"></i>
+              Prestasi</button>
+            <button class="berita-filter-pill" data-filter="Pembangunan"><i class="fa-solid fa-hammer"></i>
+              Pembangunan</button>
+            <button class="berita-filter-pill" data-filter="Kesehatan"><i class="fa-solid fa-heart-pulse"></i>
+              Kesehatan</button>
+            <button class="berita-filter-pill" data-filter="Kebudayaan"><i class="fa-solid fa-torii-gate"></i>
+              Kebudayaan</button>
+            <button class="berita-filter-pill" data-filter="Lingkungan"><i class="fa-solid fa-leaf"></i>
+              Lingkungan</button>
+            <button class="berita-filter-pill" data-filter="Pelayanan"><i class="fa-solid fa-headset"></i>
+              Pelayanan</button>
+          </div>
+        </div>
+
+        <!-- Berita Cards Grid -->
+        <div class="berita-cards-grid" id="beritaCardsGrid">
+          <!-- Dynamically populated from CMS data -->
+          <div class="berita-loading-state">
+            <i class="fa-solid fa-circle-notch fa-spin"></i>
+            <p>Memuat berita terbaru...</p>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="berita-empty-state" id="beritaEmptyState" style="display:none;">
+          <i class="fa-solid fa-newspaper"></i>
+          <h4>Belum ada berita ditemukan</h4>
+          <p>Coba ubah filter atau kata kunci pencarian Anda.</p>
+        </div>
+
+        <!-- CTA to Full Standalone News Page -->
+        <div style="text-align:center; margin-top:28px;">
+          <a href="berita.html" class="btn-gold-action"
+            style="display:inline-flex; align-items:center; gap:8px; text-decoration:none; padding:12px 28px; font-weight:700;">
+            <i class="fa-solid fa-newspaper"></i> Lihat Semua Berita &amp; Pengumuman Desa <i
+              class="fa-solid fa-arrow-right"></i>
+          </a>
+        </div>
+
       </section>
 
     </div>
   </main>
 
   <!-- =========================================================
+       BERITA ARTICLE READER MODAL
+       ========================================================= -->
+  <div class="modal-overlay" id="beritaModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card berita-modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="berita-modal-kategori" id="beritaModalKategori">Berita</span>
+          <h3 class="modal-title" id="beritaModalTitle">Judul Berita</h3>
+        </div>
+        <button class="modal-close-btn" id="beritaModalCloseBtn" aria-label="Tutup"><i
+            class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body berita-modal-body" id="beritaModalBody">
+        <div class="berita-modal-meta" id="beritaModalMeta"></div>
+        <div class="berita-modal-img-wrap" id="beritaModalImgWrap"></div>
+        <div class="berita-modal-isi" id="beritaModalIsi"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-modal-close" id="beritaModalFooterClose">Tutup Artikel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+      <!-- =====================================================
+           SECTION: KONTAK RESMI & MEDIA SOSIAL DESA
+           ===================================================== -->
+      <section id="sec-kontak" class="page-section" style="background:var(--bg-section-alt, #f0fdf4); border-top:1px solid var(--border-light, #e2e8f0);">
+        <div class="section-header-strip">
+          <div class="strip-title-badge">
+            <div class="strip-icon"><i class="fa-solid fa-address-book"></i></div>
+            <div>
+              <div class="strip-eyebrow">Kontak & Pelayanan</div>
+              <div class="strip-subtext">Hubungi Pemerintah Desa Ngawen — Layanan Publik Siap Melayani</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-content">
+          <div class="grid-2col" style="align-items:start; gap:24px;">
+            <!-- Kontak Info -->
+            <div style="background:var(--bg-surface, #fff); border-radius:16px; padding:28px; border:1px solid var(--border-light, #e2e8f0); box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+              <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-700); margin-bottom:8px;">Kontak Resmi Pemdes</div>
+              <h3 style="font-size:1.25rem; font-weight:800; color:var(--slate-900); margin-bottom:6px;">Kantor Pemerintah Desa Ngawen</h3>
+              <p style="font-size:0.85rem; color:var(--slate-500); margin-bottom:20px; line-height:1.6;">Ngawen, Kec. Muntilan, Kab. Magelang, Jawa Tengah · <strong>Kode Pos 56451</strong></p>
+
+              <!-- Dinamis dari CMS -->
+              <div id="cms-kontak-info">
+                <!-- Rendered by script.js from CMS siteInfo.kontakResmi -->
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <a href="tel:08122776655" style="display:flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(34,197,94,0.12); border-radius:30px; font-size:0.85rem; font-weight:700; color:var(--brand-900); text-decoration:none; border:1px solid rgba(34,197,94,0.25);">
+                    <i class="fa-solid fa-phone" style="color:#22c55e;"></i> <span data-kontak="telepon">(0293)</span>
+                  </a>
+                  <a href="https://wa.me/6287756655004" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(34,197,94,0.12); border-radius:30px; font-size:0.85rem; font-weight:700; color:#065f46; text-decoration:none; border:1px solid rgba(34,197,94,0.25);">
+                    <i class="fa-brands fa-whatsapp" style="color:#25D366; font-size:1rem;"></i> <span data-kontak="whatsapp">087756655004</span>
+                  </a>
+                  <a href="mailto:Pemdesangawen@gmail.com" style="display:flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(2,132,199,0.12); border-radius:30px; font-size:0.85rem; font-weight:700; color:#0369a1; text-decoration:none; border:1px solid rgba(2,132,199,0.25);">
+                    <i class="fa-solid fa-envelope" style="color:#0284c7;"></i> <span data-kontak="email">Pemdesangawen@gmail.com</span>
+                  </a>
+                  <a href="https://instagram.com/pemdes_ngawen" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(168,85,247,0.12); border-radius:30px; font-size:0.85rem; font-weight:700; color:#6b21a8; text-decoration:none; border:1px solid rgba(168,85,247,0.25);">
+                    <i class="fa-brands fa-instagram" style="color:#e1306c;"></i> <span data-kontak="instagram">@pemdes_ngawen</span>
+                  </a>
+                </div>
+              </div>
+
+              <div style="margin-top:20px; padding-top:16px; border-top:1px solid var(--border-light, #e2e8f0);">
+                <div style="font-size:0.75rem; font-weight:700; color:var(--slate-500); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.06em;">Jam Pelayanan Kantor</div>
+                <div style="display:flex; flex-direction:column; gap:4px; font-size:0.82rem;">
+                  <div style="display:flex; justify-content:space-between; color:var(--slate-700);">
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px; color:var(--brand-600);"></i> Senin – Kamis</span>
+                    <span style="font-weight:700;">07.30 – 15.30 WIB</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; color:var(--slate-700);">
+                    <span><i class="fa-regular fa-clock" style="margin-right:6px; color:var(--brand-600);"></i> Jumat</span>
+                    <span style="font-weight:700;">07.30 – 11.00 WIB</span>
+                  </div>
+                  <div style="display:flex; justify-content:space-between; color:var(--slate-400);">
+                    <span><i class="fa-solid fa-ban" style="margin-right:6px;"></i> Sabtu – Minggu</span>
+                    <span style="font-weight:700;">Libur</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Portal & Media Sosial -->
+            <div style="display:flex; flex-direction:column; gap:16px;">
+              <div style="background:linear-gradient(135deg, #0f3822 0%, #1b5e3a 100%); border-radius:16px; padding:28px; color:#fff; box-shadow:0 8px 24px rgba(15,56,34,0.25);">
+                <div style="font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#a7f3d0; margin-bottom:6px;">Portal Resmi</div>
+                <h3 style="font-size:1.1rem; font-weight:800; margin-bottom:10px;">Sistem Informasi Desa Ngawen</h3>
+                <p style="font-size:0.82rem; color:#d1fae5; line-height:1.6; margin-bottom:16px;">Akses portal pelayanan digital, informasi administrasi, dan transparansi Pemerintah Desa Ngawen secara online.</p>
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                  <a href="https://desangawen.magelangkab.go.id/First" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; padding:8px 16px; background:rgba(255,255,255,0.15); border-radius:30px; font-size:0.82rem; font-weight:700; color:#fff; text-decoration:none; border:1px solid rgba(255,255,255,0.3); transition:background 0.2s;">
+                    <i class="fa-solid fa-globe"></i> Portal Lama
+                  </a>
+                  <a href="https://ngawen-2-0.netlify.app/" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; padding:8px 16px; background:var(--gold-400, #fbbf24); border-radius:30px; font-size:0.82rem; font-weight:800; color:#0f3822; text-decoration:none; transition:opacity 0.2s;">
+                    <i class="fa-solid fa-rocket"></i> Portal Baru v2.0
+                  </a>
+                </div>
+              </div>
+
+              <div style="background:var(--bg-surface, #fff); border-radius:16px; padding:24px; border:1px solid var(--border-light, #e2e8f0); box-shadow:0 2px 12px rgba(0,0,0,0.05);">
+                <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-700); margin-bottom:12px;">Media Sosial Resmi</div>
+                <div style="display:flex; flex-direction:column; gap:8px;">
+                  <a href="https://www.youtube.com/@desangawen" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; background:#f0fdf4; text-decoration:none; border:1px solid #bbf7d0; transition:background 0.2s;">
+                    <div style="width:36px; height:36px; border-radius:8px; background:#ff0000; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                      <i class="fa-brands fa-youtube" style="color:#fff;"></i>
+                    </div>
+                    <div>
+                      <div style="font-size:0.82rem; font-weight:700; color:var(--slate-900);" data-kontak="youtube">Desa Ngawen Channel</div>
+                      <div style="font-size:0.72rem; color:var(--slate-500);">Dokumentasi kegiatan desa & video resmi</div>
+                    </div>
+                  </a>
+                  <a href="https://instagram.com/pemdes_ngawen" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:12px; padding:10px 14px; border-radius:10px; background:#f0fdf4; text-decoration:none; border:1px solid #bbf7d0; transition:background 0.2s;">
+                    <div style="width:36px; height:36px; border-radius:8px; background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                      <i class="fa-brands fa-instagram" style="color:#fff;"></i>
+                    </div>
+                    <div>
+                      <div style="font-size:0.82rem; font-weight:700; color:var(--slate-900);" data-kontak="instagram">@pemdes_ngawen</div>
+                      <div style="font-size:0.72rem; color:var(--slate-500);">Berita, foto & informasi harian desa</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+  <!--
        OFFICIAL GOVERNMENT FOOTER
        ========================================================= -->
   <footer class="gov-site-footer">
-    <div class="container footer-inner-content">
+    <div class="container footer-inner-content" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:20px;">
       <div class="footer-brand-info">
         <h3>Pemerintah Desa Ngawen</h3>
         <p>Kecamatan Muntilan · Kabupaten Magelang · Jawa Tengah &nbsp;&copy;&nbsp;2026</p>
-        <p class="footer-kkn-credit">By, KKN Sekolah Tinggi Multi Media Yogyakarta (STMM) MMTC</p>
+        <div id="footer-kontak-info" style="margin-top:6px;">
+          <!-- Rendered dynamically by script.js -->
+          <a href="https://wa.me/6287756655004" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; color:rgba(255,255,255,0.8); font-size:0.82rem; text-decoration:none; margin-bottom:4px;">
+            <i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> <span data-kontak="whatsapp">087756655004</span>
+          </a>
+          <a href="mailto:Pemdesangawen@gmail.com" style="display:flex; align-items:center; gap:6px; color:rgba(255,255,255,0.8); font-size:0.82rem; text-decoration:none; margin-bottom:4px;">
+            <i class="fa-solid fa-envelope"></i> <span data-kontak="email">Pemdesangawen@gmail.com</span>
+          </a>
+          <a href="https://instagram.com/pemdes_ngawen" target="_blank" rel="noopener" style="display:flex; align-items:center; gap:6px; color:rgba(255,255,255,0.8); font-size:0.82rem; text-decoration:none;">
+            <i class="fa-brands fa-instagram"></i> <span data-kontak="instagram">@pemdes_ngawen</span>
+          </a>
+        </div>
+        <p class="footer-kkn-credit" style="margin-top:8px;">By, KKN Kilau Ngawen 2026 | Sekolah Tinggi Multi Media Yogyakarta (STMM) MMTC</p>
       </div>
 
       <!-- Redirect Button -->
@@ -1207,6 +1647,12 @@
 
   <!-- Chart.js Script -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Security Module -->
+  <script src="js/security.js"></script>
+
+  <!-- CMS Data Engine -->
+  <script src="js/cms.js"></script>
 
   <!-- Custom Script -->
   <script src="js/script.js"></script>
