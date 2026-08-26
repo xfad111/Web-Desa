@@ -28,7 +28,7 @@
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
   <!-- Main Professional Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css?v=2.0.0">
+  <link rel="stylesheet" href="css/styles.css?v=2.1.0">
 
   <!-- Chart.js Script Library -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -82,6 +82,9 @@
       </button>
       <button class="nav-tab-btn" data-target="sec-wilayah">
         <i class="fa-solid fa-map-location-dot"></i> Wilayah &amp; Lahan
+      </button>
+      <button class="nav-tab-btn" data-target="sec-umkm">
+        <i class="fa-solid fa-store"></i> Maps UMKM
       </button>
       <a href="berita.html" class="nav-tab-btn">
         <i class="fa-solid fa-newspaper"></i> Berita &amp; Pengumuman
@@ -167,6 +170,9 @@
         </button>
         <button class="nav-tab-btn" data-target="sec-wilayah">
           <i class="fa-solid fa-map-location-dot"></i> Wilayah &amp; Lahan
+        </button>
+        <button class="nav-tab-btn" data-target="sec-umkm">
+          <i class="fa-solid fa-store"></i> Maps UMKM
         </button>
         <a href="berita.html" class="nav-tab-btn">
           <i class="fa-solid fa-newspaper"></i> Berita &amp; Pengumuman
@@ -1326,6 +1332,86 @@
       </section>
 
       <!-- =====================================================
+           SECTION: PETA & DIREKTORI UMKM DESA NGAWEN
+           ===================================================== -->
+      <section id="sec-umkm" class="page-section">
+
+        <!-- Header Strip -->
+        <div class="section-header-strip">
+          <div class="strip-title-badge">
+            <div class="strip-icon" style="background: linear-gradient(135deg, #15803d, #166534);"><i class="fa-solid fa-store"></i></div>
+            <div>
+              <div class="strip-eyebrow">Ekonomi Kreatif &amp; Usaha Warga</div>
+              <div class="strip-subtext">Peta Interaktif &amp; Lokasi Google Maps 14 UMKM Desa Ngawen</div>
+            </div>
+          </div>
+          <span class="potensi-badge-tag" style="background: rgba(34, 197, 94, 0.15); color: #15803d; border: 1px solid rgba(34, 197, 94, 0.3);">
+            <i class="fa-solid fa-map-location-dot"></i> 14 Lokasi Terverifikasi
+          </span>
+        </div>
+
+        <div class="section-content">
+
+          <!-- UMKM Control Bar: Filter Pills & Live Search -->
+          <div class="umkm-controls-bar">
+            <!-- Search Input -->
+            <div class="umkm-search-box">
+              <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              <input type="text" id="umkmSearchInput" placeholder="Cari nama UMKM atau jenis usaha (misal: Serabi, Gethuk, Ronce)...">
+            </div>
+
+            <!-- Category Filter Pills -->
+            <div class="umkm-filter-pills" id="umkmFilterPills">
+              <button class="umkm-filter-btn active" data-filter="all">
+                <i class="fa-solid fa-layer-group"></i> Semua UMKM <span class="pill-count" id="countAll">14</span>
+              </button>
+              <button class="umkm-filter-btn" data-filter="kuliner">
+                <i class="fa-solid fa-utensils"></i> Kuliner &amp; Jajanan <span class="pill-count" id="countKuliner">8</span>
+              </button>
+              <button class="umkm-filter-btn" data-filter="kerajinan">
+                <i class="fa-solid fa-palette"></i> Kerajinan &amp; Seni <span class="pill-count" id="countKerajinan">3</span>
+              </button>
+              <button class="umkm-filter-btn" data-filter="warung">
+                <i class="fa-solid fa-shop"></i> Warung &amp; Toko <span class="pill-count" id="countWarung">2</span>
+              </button>
+              <button class="umkm-filter-btn" data-filter="pertanian">
+                <i class="fa-solid fa-seedling"></i> Pertanian &amp; Bunga <span class="pill-count" id="countPertanian">1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Interactive UMKM Map Container & Embedded View -->
+          <div class="umkm-map-card">
+            <div class="umkm-map-header">
+              <div class="umkm-map-title">
+                <i class="fa-solid fa-map-location-dot"></i>
+                <span>Peta Persebaran Lokasi UMKM Desa Ngawen</span>
+              </div>
+              <div class="umkm-map-badge">
+                <i class="fa-brands fa-google"></i> Google Maps Linked
+              </div>
+            </div>
+
+            <!-- Leaflet Map Container for UMKM -->
+            <div id="mapUmkm" style="height: 380px; width: 100%; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-light, #e2e8f0); position: relative; z-index: 1;"></div>
+          </div>
+
+          <!-- UMKM Directory Cards Grid -->
+          <div class="umkm-cards-grid" id="umkmCardsGrid">
+            <!-- Rendered dynamically by JavaScript -->
+          </div>
+
+          <!-- Empty State when filter yields 0 results -->
+          <div id="umkmEmptyState" class="umkm-empty-state" style="display: none;">
+            <i class="fa-solid fa-store-slash"></i>
+            <h4>UMKM Tidak Ditemukan</h4>
+            <p>Tidak ada usaha yang sesuai dengan kata kunci atau kategori filter yang dipilih.</p>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- =====================================================
            ASPIRASI & LAYANAN PENGADUAN WARGA BANNER
            ===================================================== -->
       <section class="aspirasi-banner-card">
@@ -1655,7 +1741,7 @@
   <script src="js/cms.js"></script>
 
   <!-- Custom Script -->
-  <script src="js/script.js"></script>
+  <script src="js/script.js?v=2.1.0"></script>
 
 </body>
 

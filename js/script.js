@@ -2119,3 +2119,376 @@ function switchGmapView(mode) {
     if (btnSatelit) { btnSatelit.style.background = 'transparent'; btnSatelit.style.color = '#64748b'; }
   }
 }
+
+/* ============================================================
+   FITUR PETA & DIREKTORI UMKM DESA NGAWEN (14 UMKM)
+   ============================================================ */
+const UMKM_DATA = [
+  {
+    id: "umkm-1",
+    name: "Kerajinan kerangka layang-layang",
+    category: "Kerajinan & Seni",
+    filterKey: "kerajinan",
+    desc: "Kerajinan bambu & pembuatan kerangka layang-layang tradisional khas Desa Ngawen.",
+    mapsUrl: "https://maps.app.goo.gl/FvFTSd4f1ebyCvuB6",
+    lat: -7.6025,
+    lng: 110.2662,
+    icon: "fa-paper-plane",
+    color: "linear-gradient(135deg, #7c2d12, #ea580c)",
+    badgeBg: "rgba(124, 45, 18, 0.12)",
+    badgeColor: "#9a3412",
+    address: "Dusun Clapar, Desa Ngawen"
+  },
+  {
+    id: "umkm-2",
+    name: "Kesenian Kuda Lumping (Kobro Siswo Gejayan)",
+    category: "Kerajinan & Seni",
+    filterKey: "kerajinan",
+    desc: "Sanggar & Paguyuban Seni Pertunjukan Tradisional Kuda Lumping Kobro Siswo Gejayan.",
+    mapsUrl: "https://maps.app.goo.gl/Eb7wPkKavMvUpBpN9",
+    lat: -7.6012,
+    lng: 110.2695,
+    icon: "fa-masks-theater",
+    color: "linear-gradient(135deg, #b45309, #d97706)",
+    badgeBg: "rgba(180, 83, 9, 0.12)",
+    badgeColor: "#b45309",
+    address: "Gejayan, Desa Ngawen"
+  },
+  {
+    id: "umkm-3",
+    name: "Criping Gethuk Kunanti",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Oleh-oleh khas olahan singkong criping gethuk renyah & gurih favorit wisatawan.",
+    mapsUrl: "https://maps.app.goo.gl/aWnYsLHAd4TComvTA",
+    lat: -7.5998,
+    lng: 110.2705,
+    icon: "fa-utensils",
+    color: "linear-gradient(135deg, #d97706, #f59e0b)",
+    badgeBg: "rgba(217, 119, 6, 0.12)",
+    badgeColor: "#d97706",
+    address: "Kunanti, Desa Ngawen"
+  },
+  {
+    id: "umkm-4",
+    name: "Jenang Krasikan",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Produsen Jenang & Krasikan manis tradisional olahan beras ketan & gula jawa pilihan.",
+    mapsUrl: "https://maps.app.goo.gl/nV2WcMnr81st1qFPA",
+    lat: -7.5992,
+    lng: 110.2718,
+    icon: "fa-cookie-bite",
+    color: "linear-gradient(135deg, #92400e, #b45309)",
+    badgeBg: "rgba(146, 64, 14, 0.12)",
+    badgeColor: "#92400e",
+    address: "Citromenggalan, Desa Ngawen"
+  },
+  {
+    id: "umkm-5",
+    name: "Pecel Lele",
+    category: "Warung & Toko",
+    filterKey: "warung",
+    desc: "Warung penyetan pecel lele sambal khas dengan lauk segar & harga terjangkau.",
+    mapsUrl: "https://maps.app.goo.gl/6gT81975cNKpYdff7",
+    lat: -7.6042,
+    lng: 110.2678,
+    icon: "fa-bowl-food",
+    color: "linear-gradient(135deg, #047857, #10b981)",
+    badgeBg: "rgba(4, 120, 87, 0.12)",
+    badgeColor: "#047857",
+    address: "Jalan Utama Desa Ngawen"
+  },
+  {
+    id: "umkm-6",
+    name: "Warung Moroseneng",
+    category: "Warung & Toko",
+    filterKey: "warung",
+    desc: "Warung makan keluarga menyajikan masakan dusun tradisional & minuman segar.",
+    mapsUrl: "https://maps.app.goo.gl/USsMUPHYYiZvEkyy6",
+    lat: -7.6035,
+    lng: 110.2685,
+    icon: "fa-shop",
+    color: "linear-gradient(135deg, #065f46, #047857)",
+    badgeBg: "rgba(6, 95, 70, 0.12)",
+    badgeColor: "#065f46",
+    address: "Dusun Ngawen Central"
+  },
+  {
+    id: "umkm-7",
+    name: "Sosis Gulung",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Jajanan sosis gulung mie & telur favorit warga dan anak-anak sekolah.",
+    mapsUrl: "https://maps.app.goo.gl/Ny6Rdg2DAyn4q3Hx6",
+    lat: -7.6005,
+    lng: 110.2722,
+    icon: "fa-hotdog",
+    color: "linear-gradient(135deg, #ea580c, #f97316)",
+    badgeBg: "rgba(234, 88, 12, 0.12)",
+    badgeColor: "#ea580c",
+    address: "Ngawen Kulon"
+  },
+  {
+    id: "umkm-8",
+    name: "Alisya Garden Store",
+    category: "Pertanian & Bunga",
+    filterKey: "pertanian",
+    desc: "Toko bibit tanaman hias, tanaman buah, pupuk, & perlengkapan perkebunan.",
+    mapsUrl: "https://maps.app.goo.gl/szUY1RpwdooxvVWK7",
+    lat: -7.6062,
+    lng: 110.2658,
+    icon: "fa-seedling",
+    color: "linear-gradient(135deg, #15803d, #22c55e)",
+    badgeBg: "rgba(21, 128, 61, 0.12)",
+    badgeColor: "#15803d",
+    address: "Jl. Raya Ngawen - Muntilan"
+  },
+  {
+    id: "umkm-9",
+    name: "Jadah Tempe",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Kuliner tradisional jadah ketan gurih dipadu tempe bacem legendaris khas Ngawen.",
+    mapsUrl: "https://maps.app.goo.gl/BikAdarfUNCpwXaJ8",
+    lat: -7.5988,
+    lng: 110.2702,
+    icon: "fa-burger",
+    color: "linear-gradient(135deg, #b45309, #d97706)",
+    badgeBg: "rgba(180, 83, 9, 0.12)",
+    badgeColor: "#b45309",
+    address: "Citromenggalan, Desa Ngawen"
+  },
+  {
+    id: "umkm-10",
+    name: "Ronce Melati",
+    category: "Kerajinan & Seni",
+    filterKey: "kerajinan",
+    desc: "Perajin ronce bunga melati segar untuk manten, acara adat & upacara tradisional.",
+    mapsUrl: "https://maps.app.goo.gl/r7GJhU1mogV28xip9",
+    lat: -7.6048,
+    lng: 110.2692,
+    icon: "fa-fan",
+    color: "linear-gradient(135deg, #4c1d95, #6d28d9)",
+    badgeBg: "rgba(76, 29, 149, 0.12)",
+    badgeColor: "#4c1d95",
+    address: "Dusun Clapar, Desa Ngawen"
+  },
+  {
+    id: "umkm-11",
+    name: "PASTEL",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Produksi kue pastel gurih renyah isian bihun, telur & sayur segar pesanan kue basah.",
+    mapsUrl: "https://maps.app.goo.gl/w9Sm3CV23ro7YfAm6",
+    lat: -7.6022,
+    lng: 110.2735,
+    icon: "fa-chart-pie",
+    color: "linear-gradient(135deg, #c2410c, #ea580c)",
+    badgeBg: "rgba(194, 65, 12, 0.12)",
+    badgeColor: "#c2410c",
+    address: "Dusun Ngawen Wetan"
+  },
+  {
+    id: "umkm-12",
+    name: "Darlung masEmas",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Dadar gulung manis isi kelapa gula jawa harum & aneka kue basah hajatan.",
+    mapsUrl: "https://maps.app.goo.gl/yW9myLVS2bSUH8X98",
+    lat: -7.6015,
+    lng: 110.2742,
+    icon: "fa-stroopwafel",
+    color: "linear-gradient(135deg, #a16207, #ca8a04)",
+    badgeBg: "rgba(161, 98, 7, 0.12)",
+    badgeColor: "#a16207",
+    address: "Ngawen Timur"
+  },
+  {
+    id: "umkm-13",
+    name: "Buntil",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Masakan olahan daun talas/singkong isi kelapa & parutan teri kuah santan pedas.",
+    mapsUrl: "https://maps.app.goo.gl/JGQgBU7WfvNuzEZr5",
+    lat: -7.6002,
+    lng: 110.2672,
+    icon: "fa-mortar-pestle",
+    color: "linear-gradient(135deg, #15803d, #16a34a)",
+    badgeBg: "rgba(21, 128, 61, 0.12)",
+    badgeColor: "#15803d",
+    address: "Nganten, Desa Ngawen"
+  },
+  {
+    id: "umkm-14",
+    name: "Serabi Kocor",
+    category: "Kuliner & Jajanan",
+    filterKey: "kuliner",
+    desc: "Kue serabi tradisional kuah kocor kuah santan gula jawa hangat khas Ngawen.",
+    mapsUrl: "https://maps.app.goo.gl/JGQgBU7WfvNuzEZr5",
+    lat: -7.6006,
+    lng: 110.2675,
+    icon: "fa-mug-hot",
+    color: "linear-gradient(135deg, #9a3412, #c2410c)",
+    badgeBg: "rgba(154, 52, 18, 0.12)",
+    badgeColor: "#9a3412",
+    address: "Nganten, Desa Ngawen"
+  }
+];
+
+let mapUmkmInstance = null;
+let umkmMarkers = [];
+
+function initUmkmFeature() {
+  const cardsGrid = document.getElementById('umkmCardsGrid');
+  const searchInput = document.getElementById('umkmSearchInput');
+  const filterBtns = document.querySelectorAll('.umkm-filter-btn');
+  const emptyState = document.getElementById('umkmEmptyState');
+  if (!cardsGrid) return;
+
+  let activeFilter = 'all';
+  let searchQuery = '';
+
+  // Render cards
+  function renderCards() {
+    const filtered = UMKM_DATA.filter(u => {
+      const matchFilter = (activeFilter === 'all') || (u.filterKey === activeFilter);
+      const q = searchQuery.toLowerCase().trim();
+      const matchSearch = !q || u.name.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q) || u.category.toLowerCase().includes(q);
+      return matchFilter && matchSearch;
+    });
+
+    cardsGrid.innerHTML = '';
+
+    if (filtered.length === 0) {
+      if (emptyState) emptyState.style.display = 'block';
+    } else {
+      if (emptyState) emptyState.style.display = 'none';
+      filtered.forEach(u => {
+        const card = document.createElement('div');
+        card.className = 'umkm-card-item';
+        card.setAttribute('data-id', u.id);
+
+        card.innerHTML = `
+          <div>
+            <div class="umkm-card-top">
+              <div class="umkm-card-icon" style="background: ${u.color}">
+                <i class="fa-solid ${u.icon}"></i>
+              </div>
+              <div class="umkm-card-meta">
+                <span class="umkm-card-badge" style="background: ${u.badgeBg}; color: ${u.badgeColor}">
+                  ${u.category}
+                </span>
+                <div class="umkm-card-name">${u.name}</div>
+              </div>
+            </div>
+            <div class="umkm-card-desc">${u.desc}</div>
+          </div>
+          <div class="umkm-card-footer">
+            <a href="${u.mapsUrl}" target="_blank" rel="noopener" class="btn-umkm-maps">
+              <i class="fa-solid fa-map-location-dot"></i> Buka di Google Maps
+            </a>
+          </div>`;
+
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Filter map markers if map exists
+    if (mapUmkmInstance) {
+      umkmMarkers.forEach(m => {
+        const u = m._umkmData;
+        const matchFilter = (activeFilter === 'all') || (u.filterKey === activeFilter);
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q || u.name.toLowerCase().includes(q) || u.desc.toLowerCase().includes(q);
+        if (matchFilter && matchSearch) {
+          if (!mapUmkmInstance.hasLayer(m)) mapUmkmInstance.addLayer(m);
+        } else {
+          if (mapUmkmInstance.hasLayer(m)) mapUmkmInstance.removeLayer(m);
+        }
+      });
+    }
+  }
+
+  // Init Leaflet map if available
+  const mapElem = document.getElementById('mapUmkm');
+  if (mapElem && typeof L !== 'undefined' && !mapUmkmInstance) {
+    try {
+      mapUmkmInstance = L.map('mapUmkm', {
+        center: [-7.6020, 110.2690],
+        zoom: 15,
+        zoomControl: true
+      });
+
+      L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        attribution: '&copy; <a href="https://maps.google.com">Google Maps</a> | UMKM Desa Ngawen'
+      }).addTo(mapUmkmInstance);
+
+      // Add markers
+      UMKM_DATA.forEach(u => {
+        const customHtml = `<div style="background:${u.badgeColor}; color:#fff; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; box-shadow:0 3px 10px rgba(0,0,0,0.3); border:2px solid #fff;"><i class="fa-solid ${u.icon}" style="font-size:14px;"></i></div>`;
+        const customIcon = L.divIcon({
+          html: customHtml,
+          className: 'umkm-custom-marker',
+          iconSize: [34, 34],
+          iconAnchor: [17, 17]
+        });
+
+        const popupContent = `
+          <div style="font-family:sans-serif; padding:4px; max-width:230px;">
+            <div style="font-size:0.7rem; font-weight:800; text-transform:uppercase; color:${u.badgeColor}; margin-bottom:2px;">${u.category}</div>
+            <div style="font-size:0.95rem; font-weight:800; color:#0f172a; margin-bottom:4px;">${u.name}</div>
+            <div style="font-size:0.8rem; color:#475569; margin-bottom:10px;">${u.desc}</div>
+            <a href="${u.mapsUrl}" target="_blank" rel="noopener" style="display:inline-block; width:100%; text-align:center; background:#15803d; color:#fff; font-size:0.78rem; font-weight:700; padding:6px 12px; border-radius:20px; text-decoration:none;">
+              <i class="fa-solid fa-map-location-dot"></i> Buka Google Maps
+            </a>
+          </div>`;
+
+        const marker = L.marker([u.lat, u.lng], { icon: customIcon })
+          .bindPopup(popupContent);
+        marker._umkmData = u;
+
+        marker.addTo(mapUmkmInstance);
+        umkmMarkers.push(marker);
+      });
+
+    } catch (e) {
+      console.warn("Leaflet map initialization skipped for UMKM:", e);
+    }
+  }
+
+  // Filter pills events
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeFilter = btn.getAttribute('data-filter') || 'all';
+      renderCards();
+    });
+  });
+
+  // Search input event
+  if (searchInput) {
+    let searchTimer;
+    searchInput.addEventListener('input', () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQuery = searchInput.value;
+        renderCards();
+      }, 200);
+    });
+  }
+
+  // Initial render
+  renderCards();
+}
+
+// Inisialisasi saat DOM siap
+document.addEventListener('DOMContentLoaded', () => {
+  initUmkmFeature();
+});
+if (document.readyState === 'complete' || document.readyState === 'interactive') {
+  setTimeout(initUmkmFeature, 100);
+}
