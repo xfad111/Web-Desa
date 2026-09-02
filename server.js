@@ -173,35 +173,44 @@ function appendSecurityLog(entry) {
 }
 
 // ── Forward data ke Google Drive via Apps Script ──────────────
-const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL || '';
+const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL || 'https://script.google.com/macros/s/1U-7voZdOpiAwoZwXZ98Orts92vCT1A7OlIDs0wk7r8hMQjlDzPMwOqro/exec';
 
 function forwardToGoogleDrive(type, data) {
-  if (!GOOGLE_SCRIPT_URL) return; // skip jika URL belum dikonfigurasi
+  if (!GOOGLE_SCRIPT_URL) return;
   const https = require('https');
   const http  = require('http');
   const payload = JSON.stringify({ type, data });
-  try {
-    const url = new URL(GOOGLE_SCRIPT_URL);
-    const options = {
-      hostname: url.hostname,
-      path: url.pathname + url.search,
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(payload)
-      }
-    };
-    const lib = url.protocol === 'https:' ? https : http;
-    const req = lib.request(options, (res) => {
-      // fire-and-forget: log status saja
-      console.log(`[Google Drive] Forward ${type} → HTTP ${res.statusCode}`);
-    });
-    req.on('error', (e) => console.warn('[Google Drive] Forward error:', e.message));
-    req.write(payload);
-    req.end();
-  } catch (e) {
-    console.warn('[Google Drive] URL tidak valid:', e.message);
+
+  function sendReq(currentUrl, payloadData, redirectCount = 0) {
+    if (redirectCount > 5) return;
+    try {
+      const parsedUrl = new URL(currentUrl);
+      const options = {
+        hostname: parsedUrl.hostname,
+        path: parsedUrl.pathname + parsedUrl.search,
+        method: payloadData ? 'POST' : 'GET',
+        headers: payloadData ? {
+          'Content-Type': 'application/json',
+          'Content-Length': Buffer.byteLength(payloadData)
+        } : {}
+      };
+      const lib = parsedUrl.protocol === 'https:' ? https : http;
+      const req = lib.request(options, (res) => {
+        if ([301, 302, 303, 307, 308].includes(res.statusCode) && res.headers.location) {
+          sendReq(res.headers.location, null, redirectCount + 1);
+        } else {
+          console.log(`[Google Drive] Forward ${type} → HTTP ${res.statusCode}`);
+        }
+      });
+      req.on('error', (e) => console.warn('[Google Drive] Forward error:', e.message));
+      if (payloadData) req.write(payloadData);
+      req.end();
+    } catch (e) {
+      console.warn('[Google Drive] URL tidak valid:', e.message);
+    }
   }
+
+  sendReq(GOOGLE_SCRIPT_URL, payload);
 }
 
 // ============================================================
