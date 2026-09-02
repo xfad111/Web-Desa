@@ -20,7 +20,7 @@
   <!-- CRITICAL: Early Theme & Auth Bootstrap (prevents white screen flashes) -->
   <style id="authBootstrapStyle"></style>
   <script>
-    (function() {
+    (function () {
       // 1. Theme Preloader
       var savedTheme = localStorage.getItem('desa_theme');
       if (savedTheme === 'dark') {
@@ -56,15 +56,19 @@
       <p class="auth-sub">Masukkan kredensial akun untuk mengakses panel kontrol website</p>
 
       <!-- Credentials Quick Access Buttons -->
-      <div style="background: rgba(15, 56, 34, 0.08); border: 1px solid var(--admin-border); border-radius: 12px; padding: 12px; margin-bottom: 20px; font-size: 0.8rem; text-align: left; color: var(--admin-text);">
-        <div style="font-weight: 700; color: var(--admin-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+      <div
+        style="background: rgba(15, 56, 34, 0.08); border: 1px solid var(--admin-border); border-radius: 12px; padding: 12px; margin-bottom: 20px; font-size: 0.8rem; text-align: left; color: var(--admin-text);">
+        <div
+          style="font-weight: 700; color: var(--admin-primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
           <i class="fa-solid fa-bolt" style="color:var(--admin-accent);"></i> Akses Login Cepat:
         </div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" id="quickLoginAdmin" class="btn-admin btn-admin-accent btn-admin-sm" style="flex: 1; min-width: 130px; justify-content: center; font-size: 0.78rem;">
+          <button type="button" id="quickLoginAdmin" class="btn-admin btn-admin-accent btn-admin-sm"
+            style="flex: 1; min-width: 130px; justify-content: center; font-size: 0.78rem;">
             <i class="fa-solid fa-user-gear"></i> Superadmin
           </button>
-          <button type="button" id="quickLoginOperator" class="btn-admin btn-admin-outline btn-admin-sm" style="flex: 1; min-width: 130px; justify-content: center; font-size: 0.78rem;">
+          <button type="button" id="quickLoginOperator" class="btn-admin btn-admin-outline btn-admin-sm"
+            style="flex: 1; min-width: 130px; justify-content: center; font-size: 0.78rem;">
             <i class="fa-solid fa-user-pen"></i> Operator
           </button>
         </div>
@@ -74,7 +78,8 @@
         <div class="form-group" style="text-align:left;">
           <label for="loginUsername">Username</label>
           <div class="input-icon-group">
-            <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username (contoh: admin)" autocomplete="username" required>
+            <input type="text" id="loginUsername" class="form-control" placeholder="Masukkan username (contoh: admin)"
+              autocomplete="username" required>
             <i class="fa-solid fa-user input-prefix-icon"></i>
           </div>
         </div>
@@ -82,23 +87,30 @@
         <div class="form-group" style="text-align:left; margin-bottom:16px;">
           <label for="loginPassword">Password</label>
           <div class="input-icon-group">
-            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan password" autocomplete="current-password" required>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Masukkan password"
+              autocomplete="current-password" required>
             <i class="fa-solid fa-lock input-prefix-icon"></i>
-            <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Tampilkan Password" title="Tampilkan/Sembunyikan Password">
+            <button type="button" id="togglePasswordBtn" class="password-toggle-btn" aria-label="Tampilkan Password"
+              title="Tampilkan/Sembunyikan Password">
               <i class="fa-solid fa-eye" id="togglePasswordIcon"></i>
             </button>
           </div>
         </div>
 
-        <div id="loginErrorMsg" style="min-height:1.4rem; margin-bottom:14px; font-size:0.84rem; color:#ef4444; font-weight:600; text-align:center;"></div>
+        <div id="loginErrorMsg"
+          style="min-height:1.4rem; margin-bottom:14px; font-size:0.84rem; color:#ef4444; font-weight:600; text-align:center;">
+        </div>
 
-        <button type="submit" id="submitLoginBtn" class="btn-admin btn-admin-accent btn-admin-block" style="padding:12px; font-weight:700;">
+        <button type="submit" id="submitLoginBtn" class="btn-admin btn-admin-accent btn-admin-block"
+          style="padding:12px; font-weight:700;">
           <i class="fa-solid fa-right-to-bracket"></i> Masuk Ke Panel CMS
         </button>
       </form>
 
-      <div style="margin-top:20px; font-size:0.78rem; color:var(--admin-muted); display:flex; align-items:center; justify-content:center; gap:6px;">
-        <i class="fa-solid fa-shield-halved" style="color:var(--admin-accent);"></i> Authenticated JWT Session Protection
+      <div
+        style="margin-top:20px; font-size:0.78rem; color:var(--admin-muted); display:flex; align-items:center; justify-content:center; gap:6px;">
+        <i class="fa-solid fa-shield-halved" style="color:var(--admin-accent);"></i> Authenticated JWT Session
+        Protection
       </div>
     </div>
   </div>
@@ -172,6 +184,9 @@
         <button class="nav-item-btn" data-tab="tab-lokasi">
           <i class="fa-solid fa-location-dot"></i> Poin Penting Peta Desa
         </button>
+        <button class="nav-item-btn" data-tab="tab-umkm">
+          <i class="fa-solid fa-store"></i> UMKM &amp; Peta Usaha
+        </button>
         <button class="nav-item-btn" data-tab="tab-kontak">
           <i class="fa-solid fa-address-book"></i> Kontak &amp; Medsos
         </button>
@@ -207,14 +222,16 @@
       <!-- Topbar Header -->
       <header class="admin-topbar" role="banner">
         <div class="topbar-left">
-          <button id="mobileSidebarToggle" class="btn-admin btn-admin-outline btn-icon" aria-label="Buka Menu Sidebar" aria-expanded="false" aria-controls="adminSidebar">
+          <button id="mobileSidebarToggle" class="btn-admin btn-admin-outline btn-icon" aria-label="Buka Menu Sidebar"
+            aria-expanded="false" aria-controls="adminSidebar">
             <i class="fa-solid fa-bars"></i>
           </button>
           <span class="topbar-title" id="currentTabTitle">Dashboard Overview</span>
         </div>
 
         <div class="topbar-right" style="display:flex; align-items:center; gap:10px;">
-          <button type="button" id="adminThemeToggle" class="btn-admin btn-admin-outline btn-icon" aria-label="Ganti Mode Gelap / Terang" title="Mode Gelap / Terang">
+          <button type="button" id="adminThemeToggle" class="btn-admin btn-admin-outline btn-icon"
+            aria-label="Ganti Mode Gelap / Terang" title="Mode Gelap / Terang">
             <i class="fa-solid fa-moon" id="adminThemeIcon"></i>
           </button>
           <button id="saveAllBtn" class="btn-admin btn-admin-accent" aria-label="Simpan semua perubahan">
@@ -234,7 +251,8 @@
           <div class="admin-card">
             <h3 class="card-title-header"><i class="fa-solid fa-gauge-high"></i> Ringkasan Sistem CMS</h3>
             <p class="text-muted" style="margin-bottom:20px; line-height:1.6;">
-              Selamat datang di CMS Portal Resmi Desa Ngawen. Anda dapat mengelola seluruh informasi website dari sini secara real-time.
+              Selamat datang di CMS Portal Resmi Desa Ngawen. Anda dapat mengelola seluruh informasi website dari sini
+              secara real-time.
             </p>
 
             <!-- Stat Cards -->
@@ -315,7 +333,8 @@
             <!-- Filter Toolbar -->
             <div class="filter-toolbar">
               <div class="filter-search">
-                <input type="text" id="searchLaporanInput" class="form-control" placeholder="&#xf002; Cari tiket, nama warga, isi laporan...">
+                <input type="text" id="searchLaporanInput" class="form-control"
+                  placeholder="&#xf002; Cari tiket, nama warga, isi laporan...">
               </div>
               <div class="filter-select">
                 <select id="filterLaporanStatus" class="form-control">
@@ -456,7 +475,8 @@
 
           <!-- UI Theme & Color Customizer -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-palette"></i> kustomisasi UI &amp; Skema Warna (Color &amp; Layout Customizer)</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-palette"></i> kustomisasi UI &amp; Skema Warna (Color
+              &amp; Layout Customizer)</h3>
             <p class="text-muted" style="margin-bottom:16px; line-height:1.5;">
               Atur skema warna utama, tata letak (*layout*), dan gaya komponen visual website utama Desa Ngawen.
             </p>
@@ -464,14 +484,16 @@
               <div class="form-group">
                 <label>Warna Utama (Primary Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="primaryColorPicker" class="form-control" value="#0f3822" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="primaryColorPicker" class="form-control" value="#0f3822"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="primaryColorInput" class="form-control" value="#0f3822" style="flex:1;">
                 </div>
               </div>
               <div class="form-group">
                 <label>Warna Aksen (Accent Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="accentColorPicker" class="form-control" value="#fbbf24" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="accentColorPicker" class="form-control" value="#fbbf24"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="accentColorInput" class="form-control" value="#fbbf24" style="flex:1;">
                 </div>
               </div>
@@ -496,9 +518,11 @@
 
           <!-- Pengaturan & Edit Teks Branding (Posisi, Warna & Font) -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-font-case"></i> Pengaturan &amp; Edit Teks Branding (Posisi, Warna &amp; Font)</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-font-case"></i> Pengaturan &amp; Edit Teks Branding
+              (Posisi, Warna &amp; Font)</h3>
             <p class="text-muted" style="margin-bottom:16px; line-height:1.5;">
-              Kustomisasi posisi alignment, pilihan font, dan warna teks untuk judul, aksen, serta paragraf website Desa Ngawen.
+              Kustomisasi posisi alignment, pilihan font, dan warna teks untuk judul, aksen, serta paragraf website Desa
+              Ngawen.
             </p>
 
             <div class="form-grid-2" style="margin-bottom:16px;">
@@ -522,7 +546,8 @@
               <div class="form-group">
                 <label>Warna Teks Judul (Heading Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="headingColorPicker" class="form-control" value="#0f3822" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="headingColorPicker" class="form-control" value="#0f3822"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="headingColorInput" class="form-control" value="#0f3822" style="flex:1;">
                 </div>
               </div>
@@ -530,7 +555,8 @@
               <div class="form-group">
                 <label>Warna Teks Isi (Body Text Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="textColorPicker" class="form-control" value="#1e293b" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="textColorPicker" class="form-control" value="#1e293b"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="textColorInput" class="form-control" value="#1e293b" style="flex:1;">
                 </div>
               </div>
@@ -538,7 +564,8 @@
               <div class="form-group">
                 <label>Warna Teks Aksen (Accent Text Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="accentTextColorPicker" class="form-control" value="#d97706" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="accentTextColorPicker" class="form-control" value="#d97706"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="accentTextColorInput" class="form-control" value="#d97706" style="flex:1;">
                 </div>
               </div>
@@ -546,7 +573,8 @@
               <div class="form-group">
                 <label>Warna Sub-judul &amp; Keterangan (Subtitle Color)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="subtitleTextColorPicker" class="form-control" value="#64748b" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="subtitleTextColorPicker" class="form-control" value="#64748b"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="subtitleTextColorInput" class="form-control" value="#64748b" style="flex:1;">
                 </div>
               </div>
@@ -554,7 +582,8 @@
               <div class="form-group">
                 <label>Warna Teks Kartu &amp; Banner Hijau (Dark Surface Text)</label>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <input type="color" id="darkCardTextColorPicker" class="form-control" value="#ffffff" style="width:48px; height:38px; padding:2px; cursor:pointer;">
+                  <input type="color" id="darkCardTextColorPicker" class="form-control" value="#ffffff"
+                    style="width:48px; height:38px; padding:2px; cursor:pointer;">
                   <input type="text" id="darkCardTextColorInput" class="form-control" value="#ffffff" style="flex:1;">
                 </div>
               </div>
@@ -583,25 +612,31 @@
             </div>
 
             <!-- Live Text Customizer Preview Box -->
-            <div class="text-preview-card" id="brandingTextPreview" style="padding:20px; border-radius:14px; border:1px dashed var(--admin-border, #cbd5e1); background:var(--admin-card-bg, #ffffff); transition: all 0.2s ease;">
+            <div class="text-preview-card" id="brandingTextPreview"
+              style="padding:20px; border-radius:14px; border:1px dashed var(--admin-border, #cbd5e1); background:var(--admin-card-bg, #ffffff); transition: all 0.2s ease;">
               <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                <span class="preview-badge" id="previewAccentBadge" style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; font-weight:700; background:rgba(217, 119, 6, 0.12); color:#d97706;">
+                <span class="preview-badge" id="previewAccentBadge"
+                  style="font-size:0.75rem; text-transform:uppercase; letter-spacing:0.05em; padding:4px 12px; border-radius:20px; font-weight:700; background:rgba(217, 119, 6, 0.12); color:#d97706;">
                   <i class="fa-solid fa-sparkles"></i> Pratinjau Teks Live
                 </span>
-                <small class="text-muted" style="font-size:0.8rem;"><i class="fa-solid fa-eye"></i> Tampilan Real-time</small>
+                <small class="text-muted" style="font-size:0.8rem;"><i class="fa-solid fa-eye"></i> Tampilan
+                  Real-time</small>
               </div>
-              <h3 id="previewHeadingText" style="margin:0 0 10px 0; font-size:1.4rem; font-weight:700; color:#0f3822; line-height:1.3;">
+              <h3 id="previewHeadingText"
+                style="margin:0 0 10px 0; font-size:1.4rem; font-weight:700; color:#0f3822; line-height:1.3;">
                 Selamat Datang di Portal Resmi Desa Ngawen
               </h3>
               <p id="previewBodyText" style="margin:0; font-size:0.95rem; line-height:1.6; color:#1e293b;">
-                Sistem Informasi Desa Ngawen menyediakan akses transparan untuk dokumen kependudukan, peta potensi desa, berita kegiatan, serta pelayanan publik mandiri bagi seluruh warga Muntilan, Magelang.
+                Sistem Informasi Desa Ngawen menyediakan akses transparan untuk dokumen kependudukan, peta potensi desa,
+                berita kegiatan, serta pelayanan publik mandiri bagi seluruh warga Muntilan, Magelang.
               </p>
             </div>
           </div>
 
           <!-- Font & Tipografi Picker -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-font"></i> Pengaturan Tipografi &amp; Font Utama Website</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-font"></i> Pengaturan Tipografi &amp; Font Utama Website
+            </h3>
             <p class="text-muted" style="margin-bottom:14px; line-height:1.5;">
               Pilih jenis tipografi/font Google Fonts yang akan digunakan untuk seluruh halaman website Desa Ngawen.
             </p>
@@ -838,8 +873,10 @@
           </div>
 
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-chart-pie"></i> Pengaturan Grafik Sebaran Potensi Desa</h3>
-            <p class="text-muted" style="margin-bottom:18px;">Atur persentase sebaran sektor potensi pada grafik donut ekonomi Desa Ngawen.</p>
+            <h3 class="card-title-header"><i class="fa-solid fa-chart-pie"></i> Pengaturan Grafik Sebaran Potensi Desa
+            </h3>
+            <p class="text-muted" style="margin-bottom:18px;">Atur persentase sebaran sektor potensi pada grafik donut
+              ekonomi Desa Ngawen.</p>
             <div class="form-grid-3">
               <div class="form-group">
                 <label>Pariwisata &amp; Cagar Budaya (%)</label>
@@ -865,7 +902,8 @@
              ══════════════════════════════════════════════════ -->
         <section id="tab-kelompok" class="admin-tab-pane" aria-label="Kelembagaan">
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-female"></i> PKK (Pemberdayaan Kesejahteraan Keluarga)</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-female"></i> PKK (Pemberdayaan Kesejahteraan Keluarga)
+            </h3>
             <div class="form-grid-2">
               <div class="form-group">
                 <label>Jumlah Pokja Aktif</label>
@@ -935,11 +973,12 @@
 
           <!-- Profil Geografis & Lahan -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-map"></i> Profil Geografis &amp; Infrastruktur Lahan</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-map"></i> Profil Geografis &amp; Infrastruktur Lahan
+            </h3>
             <div class="form-grid-4">
               <div class="form-group">
                 <label>Luas Wilayah Total (Ha)</label>
-                <input type="number" step="0.01" id="wilayahLuasTotal" class="form-control" value="48.36">
+                <input type="number" step="0.01" id="wilayahLuasTotal" class="form-control" value="202.8">
               </div>
               <div class="form-group">
                 <label>Ketinggian Wilayah</label>
@@ -959,7 +998,8 @@
           <!-- Editor Grafik Tata Guna Lahan -->
           <div class="admin-card">
             <h3 class="card-title-header"><i class="fa-solid fa-chart-pie"></i> Pengaturan Grafik Tata Guna Lahan</h3>
-            <p class="text-muted" style="margin-bottom:18px;">Atur persentase peruntukan lahan pada grafik donut geografis Desa Ngawen.</p>
+            <p class="text-muted" style="margin-bottom:18px;">Atur persentase peruntukan lahan pada grafik donut
+              geografis Desa Ngawen.</p>
             <div class="form-grid-4">
               <div class="form-group">
                 <label>Sawah &amp; Pertanian (%)</label>
@@ -1057,14 +1097,16 @@
               <!-- Avatar Upload -->
               <div style="display:flex; flex-direction:column; align-items:center; gap:10px; min-width:110px;">
                 <div class="avatar-ring" id="avatarPreviewWrap">
-                  <img id="avatarPreviewImg" src="" alt="Avatar" style="width:100%; height:100%; object-fit:cover; display:none;">
+                  <img id="avatarPreviewImg" src="" alt="Avatar"
+                    style="width:100%; height:100%; object-fit:cover; display:none;">
                   <i id="avatarIconPlaceholder" class="fa-solid fa-user" style="font-size:2.4rem; color:#fff;"></i>
                 </div>
                 <label class="btn-admin btn-admin-outline btn-admin-sm" style="cursor:pointer;">
                   <i class="fa-solid fa-camera"></i> Ubah Foto
                   <input type="file" id="avatarFileInput" accept="image/*" style="display:none;">
                 </label>
-                <button type="button" id="btnRemoveAvatar" class="btn-admin btn-admin-danger btn-admin-sm" style="display:none;">
+                <button type="button" id="btnRemoveAvatar" class="btn-admin btn-admin-danger btn-admin-sm"
+                  style="display:none;">
                   <i class="fa-solid fa-trash"></i> Hapus
                 </button>
               </div>
@@ -1078,7 +1120,8 @@
                   </div>
                   <div class="form-group">
                     <label>Jabatan / Posisi</label>
-                    <input type="text" id="profJabatanAdmin" class="form-control" placeholder="misal: Operator CMS, Sekretaris...">
+                    <input type="text" id="profJabatanAdmin" class="form-control"
+                      placeholder="misal: Operator CMS, Sekretaris...">
                   </div>
                   <div class="form-group">
                     <label>Email Aktif</label>
@@ -1098,7 +1141,8 @@
 
           <!-- Keamanan Akun -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-shield-halved"></i> Keamanan Akun &amp; Ubah Password</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-shield-halved"></i> Keamanan Akun &amp; Ubah Password
+            </h3>
             <form id="formChangePassword" style="max-width:520px;">
               <div class="form-group">
                 <label>Username Aktif Saat Ini</label>
@@ -1108,15 +1152,18 @@
                 <div class="form-group">
                   <label>Password Baru</label>
                   <div style="position:relative;">
-                    <input type="password" id="setNewPassword" class="form-control" placeholder="Minimal 6 karakter" style="padding-right:42px;">
-                    <button type="button" id="btnTogglePwd" tabindex="-1" style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--admin-muted);">
+                    <input type="password" id="setNewPassword" class="form-control" placeholder="Minimal 6 karakter"
+                      style="padding-right:42px;">
+                    <button type="button" id="btnTogglePwd" tabindex="-1"
+                      style="position:absolute; right:10px; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--admin-muted);">
                       <i class="fa-regular fa-eye"></i>
                     </button>
                   </div>
                 </div>
                 <div class="form-group">
                   <label>Konfirmasi Password Baru</label>
-                  <input type="password" id="setConfirmPassword" class="form-control" placeholder="Ulangi password baru">
+                  <input type="password" id="setConfirmPassword" class="form-control"
+                    placeholder="Ulangi password baru">
                 </div>
               </div>
               <!-- Strength Bar -->
@@ -1125,7 +1172,8 @@
                   Kekuatan Password: <span id="pwdStrengthLabel" style="font-weight:700;">—</span>
                 </div>
                 <div style="height:6px; background:var(--admin-border); border-radius:4px; overflow:hidden;">
-                  <div id="pwdStrengthBar" style="height:100%; width:0%; border-radius:4px; transition:width .3s, background .3s;"></div>
+                  <div id="pwdStrengthBar"
+                    style="height:100%; width:0%; border-radius:4px; transition:width .3s, background .3s;"></div>
                 </div>
               </div>
               <button type="submit" class="btn-admin btn-admin-primary">
@@ -1170,20 +1218,25 @@
 
           <!-- Informasi Sesi & Riwayat Login -->
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-clock-rotate-left"></i> Informasi Sesi &amp; Riwayat Login</h3>
+            <h3 class="card-title-header"><i class="fa-solid fa-clock-rotate-left"></i> Informasi Sesi &amp; Riwayat
+              Login</h3>
             <div class="form-grid-2" style="margin-bottom:18px;">
               <div class="stat-card" style="--stat-color: var(--admin-primary);">
                 <div class="stat-label">Sesi Aktif</div>
-                <div style="font-size:1rem; font-weight:700; color:var(--admin-primary); margin-top:4px;" id="sessionUsername">admin</div>
+                <div style="font-size:1rem; font-weight:700; color:var(--admin-primary); margin-top:4px;"
+                  id="sessionUsername">admin</div>
                 <div style="font-size:0.78rem; color:var(--admin-muted); margin-top:2px;" id="sessionLoginTime">—</div>
               </div>
               <div class="stat-card" style="--stat-color:#3b82f6;">
                 <div class="stat-label">Total Percobaan Login</div>
-                <div style="font-size:1rem; font-weight:700; color:#3b82f6; margin-top:4px;" id="sessionLoginCount">0 kali</div>
-                <div style="font-size:0.78rem; color:var(--admin-muted); margin-top:2px;">Login berhasil &amp; gagal (30 terakhir)</div>
+                <div style="font-size:1rem; font-weight:700; color:#3b82f6; margin-top:4px;" id="sessionLoginCount">0
+                  kali</div>
+                <div style="font-size:0.78rem; color:var(--admin-muted); margin-top:2px;">Login berhasil &amp; gagal (30
+                  terakhir)</div>
               </div>
             </div>
-            <div id="loginHistoryList" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
+            <div id="loginHistoryList"
+              style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:8px;">
               <!-- Rendered by admin.js -->
             </div>
           </div>
@@ -1194,8 +1247,10 @@
              ══════════════════════════════════════════════════ -->
         <section id="tab-keuangan" class="admin-tab-pane" aria-label="Transparansi APBDes">
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-file-invoice-dollar"></i> Kelola Transparansi Keuangan &amp; APBDes Siskeudes</h3>
-            <p class="text-muted" style="margin-bottom:18px;">Atur data anggaran APBDes Desa Ngawen, sumber pendapatan, dan alokasi belanja desa.</p>
+            <h3 class="card-title-header"><i class="fa-solid fa-file-invoice-dollar"></i> Kelola Transparansi Keuangan
+              &amp; APBDes Siskeudes</h3>
+            <p class="text-muted" style="margin-bottom:18px;">Atur data anggaran APBDes Desa Ngawen, sumber pendapatan,
+              dan alokasi belanja desa.</p>
 
             <form id="formKeuangan" onsubmit="return false;">
               <div class="form-grid-2">
@@ -1205,7 +1260,8 @@
                 </div>
                 <div class="form-group">
                   <label>Total Pendapatan Desa</label>
-                  <input type="text" id="keuanganPendapatan" class="form-control" placeholder="Contoh: Rp 1.850.420.000">
+                  <input type="text" id="keuanganPendapatan" class="form-control"
+                    placeholder="Contoh: Rp 1.850.420.000">
                 </div>
                 <div class="form-group">
                   <label>Total Belanja Desa</label>
@@ -1218,7 +1274,8 @@
               </div>
               <div class="form-group">
                 <label>Catatan / Keterangan APBDes</label>
-                <textarea id="keuanganCatatan" class="form-control" rows="2" placeholder="Keterangan transparansi Siskeudes..."></textarea>
+                <textarea id="keuanganCatatan" class="form-control" rows="2"
+                  placeholder="Keterangan transparansi Siskeudes..."></textarea>
               </div>
               <button type="button" id="btnSaveKeuangan" class="btn-admin btn-admin-accent">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Data APBDes
@@ -1269,7 +1326,8 @@
         <section id="tab-demografi-detail" class="admin-tab-pane" aria-label="Demografi & Statistik">
           <div class="admin-card">
             <h3 class="card-title-header"><i class="fa-solid fa-chart-pie"></i> Statistik Demografi Kependudukan</h3>
-            <p class="text-muted" style="margin-bottom:18px;">Atur data statistik Agama, Tingkat Pendidikan, dan Sektor Pekerjaan Warga Desa Ngawen.</p>
+            <p class="text-muted" style="margin-bottom:18px;">Atur data statistik Agama, Tingkat Pendidikan, dan Sektor
+              Pekerjaan Warga Desa Ngawen.</p>
 
             <div class="form-grid-2">
               <div class="form-group">
@@ -1303,7 +1361,8 @@
             <div class="section-header">
               <div class="section-header-text">
                 <h3><i class="fa-solid fa-location-dot"></i> Kelola Poin Penting &amp; Fasilitas Peta Desa</h3>
-                <p>Tambah, ubah, atau hapus titik lokasi fasilitas publik, situs cagar budaya, dan sentra UMKM pada peta interaktif.</p>
+                <p>Tambah, ubah, atau hapus titik lokasi fasilitas publik, situs cagar budaya, dan sentra UMKM pada peta
+                  interaktif.</p>
               </div>
               <div class="section-header-actions">
                 <button type="button" id="btnAddLokasi" class="btn-admin btn-admin-accent">
@@ -1336,8 +1395,10 @@
              ══════════════════════════════════════════════════ -->
         <section id="tab-kontak" class="admin-tab-pane" aria-label="Kontak & Medsos">
           <div class="admin-card">
-            <h3 class="card-title-header"><i class="fa-solid fa-address-book"></i> Kontak Resmi &amp; Kanal Media Sosial Desa</h3>
-            <p class="text-muted" style="margin-bottom:18px;">Atur informasi nomor telepon, WhatsApp, email, dan akun media sosial resmi Pemerintah Desa Ngawen.</p>
+            <h3 class="card-title-header"><i class="fa-solid fa-address-book"></i> Kontak Resmi &amp; Kanal Media Sosial
+              Desa</h3>
+            <p class="text-muted" style="margin-bottom:18px;">Atur informasi nomor telepon, WhatsApp, email, dan akun
+              media sosial resmi Pemerintah Desa Ngawen.</p>
 
             <form id="formKontakResmi" onsubmit="return false;">
               <div class="form-grid-2">
@@ -1363,13 +1424,73 @@
                 </div>
                 <div class="form-group">
                   <label>URL Portal Profil Desa (Versi Baru)</label>
-                  <input type="url" id="kontakPortalBaru" class="form-control" placeholder="https://ngawen-2-0.netlify.app/">
+                  <input type="url" id="kontakPortalBaru" class="form-control"
+                    placeholder="https://ngawen-2-0.netlify.app/">
                 </div>
               </div>
               <button type="button" id="btnSaveKontakResmi" class="btn-admin btn-admin-accent">
                 <i class="fa-solid fa-floppy-disk"></i> Simpan Kontak &amp; Media Sosial
               </button>
             </form>
+          </div>
+        </section>
+
+        <!-- ══════════════════════════════════════════════════
+             TAB: UMKM & PETA USAHA
+             ══════════════════════════════════════════════════ -->
+        <section id="tab-umkm" class="admin-tab-pane" aria-label="UMKM & Peta Usaha">
+          <div class="admin-card">
+            <div class="section-header">
+              <div class="section-header-text">
+                <h3><i class="fa-solid fa-store"></i> Manajemen Direktori &amp; Peta UMKM Desa</h3>
+                <p>Kelola daftar usaha mikro, kecil, dan menengah Desa Ngawen beserta titik koordinat peta &amp; link
+                  Google Maps.</p>
+              </div>
+              <div class="section-header-actions">
+                <button id="btnAddUmkm" class="btn-admin btn-admin-accent">
+                  <i class="fa-solid fa-plus"></i> <span class="btn-text">Tambah UMKM Baru</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Stat Grid -->
+            <div class="stat-grid" style="margin-bottom:18px;">
+              <div class="stat-card">
+                <div class="stat-label">Total UMKM Terdaftar</div>
+                <div class="stat-value text-primary" id="statUmkmTotal">14</div>
+              </div>
+              <div class="stat-card" style="border-left:3px solid #d97706;">
+                <div class="stat-label" style="color:#d97706;">Kuliner &amp; Jajanan</div>
+                <div class="stat-value" style="color:#d97706;" id="statUmkmKuliner">8</div>
+              </div>
+              <div class="stat-card" style="border-left:3px solid #7c2d12;">
+                <div class="stat-label" style="color:#7c2d12;">Kerajinan &amp; Seni</div>
+                <div class="stat-value" style="color:#7c2d12;" id="statUmkmKerajinan">3</div>
+              </div>
+              <div class="stat-card" style="border-left:3px solid #047857;">
+                <div class="stat-label" style="color:#047857;">Warung &amp; Pertanian</div>
+                <div class="stat-value" style="color:#047857;" id="statUmkmWarung">3</div>
+              </div>
+            </div>
+
+            <!-- Table Responsive -->
+            <div class="table-responsive">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Nama UMKM &amp; Kategori</th>
+                    <th>Alamat / Dusun</th>
+                    <th>Koordinat (Lat, Lng)</th>
+                    <th>Google Maps Link</th>
+                    <th>Deskripsi Ringkas</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="umkmTableBody">
+                  <!-- Rendered via admin.js -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -1386,7 +1507,8 @@
               <button id="btnExportJSON" class="btn-admin btn-admin-primary">
                 <i class="fa-solid fa-file-code"></i> Export Data JSON
               </button>
-              <button id="btnExportExcel" class="btn-admin btn-admin-accent" style="background:#107c41; border-color:#107c41; color:#ffffff;">
+              <button id="btnExportExcel" class="btn-admin btn-admin-accent"
+                style="background:#107c41; border-color:#107c41; color:#ffffff;">
                 <i class="fa-solid fa-file-excel"></i> Export Data Excel (.xlsx)
               </button>
               <label class="btn-admin btn-admin-outline" style="cursor:pointer;">
@@ -1407,7 +1529,8 @@
   <!-- =========================================================
        UNIVERSAL CRUD EDIT MODAL
        ========================================================= -->
-  <div class="modal-admin-overlay" id="crudModalOverlay" role="dialog" aria-modal="true" aria-labelledby="crudModalTitle">
+  <div class="modal-admin-overlay" id="crudModalOverlay" role="dialog" aria-modal="true"
+    aria-labelledby="crudModalTitle">
     <div class="modal-admin-card">
       <div class="modal-admin-header">
         <h3 class="modal-admin-title" id="crudModalTitle">Edit Item</h3>
@@ -1428,12 +1551,14 @@
   <!-- =========================================================
        LOGOUT CONFIRMATION MODAL
        ========================================================= -->
-  <div class="admin-modal-overlay" id="logoutModalOverlay" role="dialog" aria-modal="true" aria-labelledby="logoutModalTitle">
+  <div class="admin-modal-overlay" id="logoutModalOverlay" role="dialog" aria-modal="true"
+    aria-labelledby="logoutModalTitle">
     <div class="admin-modal-dialog">
       <div class="logout-icon-box">
         <i class="fa-solid fa-arrow-right-from-bracket"></i>
       </div>
-      <h3 id="logoutModalTitle" style="font-size:1.25rem; font-weight:700; margin-bottom:8px; color:var(--admin-text);">Konfirmasi Keluar</h3>
+      <h3 id="logoutModalTitle" style="font-size:1.25rem; font-weight:700; margin-bottom:8px; color:var(--admin-text);">
+        Konfirmasi Keluar</h3>
       <p style="font-size:0.88rem; color:var(--admin-muted); margin-bottom:24px; line-height:1.5;">
         Apakah Anda yakin ingin keluar dari panel CMS Admin Desa Ngawen? Sesi aktif Anda akan diakhiri.
       </p>

@@ -11,7 +11,7 @@
 // ─────────────────────────────────────────────────────────────────
 // GLOBAL LOGIN HANDLERS — Fallback & programmatic API
 // ─────────────────────────────────────────────────────────────────
-window.doGlobalQuickLogin = function(role) {
+window.doGlobalQuickLogin = function (role) {
   const uInput = document.getElementById('loginUsername');
   const pInput = document.getElementById('loginPassword');
   if (role === 'admin') {
@@ -24,7 +24,7 @@ window.doGlobalQuickLogin = function(role) {
   window.doGlobalLogin();
 };
 
-window.doGlobalLogin = async function() {
+window.doGlobalLogin = async function () {
   const uEl = document.getElementById('loginUsername');
   const pEl = document.getElementById('loginPassword');
   const errEl = document.getElementById('loginErrorMsg');
@@ -130,38 +130,38 @@ async function initAdmin() {
   if (sec) sec.init();
 
   // Core Elements
-  const authOverlay       = document.getElementById('authOverlay');
-  const authCard          = document.getElementById('authCard');
-  const loginForm         = document.getElementById('loginForm');
-  const loginUsername     = document.getElementById('loginUsername');
-  const loginPassword     = document.getElementById('loginPassword');
+  const authOverlay = document.getElementById('authOverlay');
+  const authCard = document.getElementById('authCard');
+  const loginForm = document.getElementById('loginForm');
+  const loginUsername = document.getElementById('loginUsername');
+  const loginPassword = document.getElementById('loginPassword');
   const togglePasswordBtn = document.getElementById('togglePasswordBtn');
-  const togglePasswordIcon= document.getElementById('togglePasswordIcon');
-  const loginErrorMsg     = document.getElementById('loginErrorMsg');
-  const quickLoginAdmin   = document.getElementById('quickLoginAdmin');
-  const quickLoginOperator= document.getElementById('quickLoginOperator');
+  const togglePasswordIcon = document.getElementById('togglePasswordIcon');
+  const loginErrorMsg = document.getElementById('loginErrorMsg');
+  const quickLoginAdmin = document.getElementById('quickLoginAdmin');
+  const quickLoginOperator = document.getElementById('quickLoginOperator');
 
   // Logout elements
-  const logoutBtn         = document.getElementById('logoutBtn');
-  const logoutModalOverlay= document.getElementById('logoutModalOverlay');
-  const cancelLogoutBtn   = document.getElementById('cancelLogoutBtn');
-  const confirmLogoutBtn  = document.getElementById('confirmLogoutBtn');
+  const logoutBtn = document.getElementById('logoutBtn');
+  const logoutModalOverlay = document.getElementById('logoutModalOverlay');
+  const cancelLogoutBtn = document.getElementById('cancelLogoutBtn');
+  const confirmLogoutBtn = document.getElementById('confirmLogoutBtn');
 
-  const saveAllBtn        = document.getElementById('saveAllBtn');
-  const navTabBtns        = document.querySelectorAll('.sidebar-nav .nav-item-btn');
-  const tabPanes          = document.querySelectorAll('.admin-tab-pane');
-  const currentTabTitle   = document.getElementById('currentTabTitle');
+  const saveAllBtn = document.getElementById('saveAllBtn');
+  const navTabBtns = document.querySelectorAll('.sidebar-nav .nav-item-btn');
+  const tabPanes = document.querySelectorAll('.admin-tab-pane');
+  const currentTabTitle = document.getElementById('currentTabTitle');
 
   // CRUD Modal Elements
-  const crudModalOverlay  = document.getElementById('crudModalOverlay');
-  const crudModalTitle    = document.getElementById('crudModalTitle');
-  const crudModalBody     = document.getElementById('crudModalBody');
+  const crudModalOverlay = document.getElementById('crudModalOverlay');
+  const crudModalTitle = document.getElementById('crudModalTitle');
+  const crudModalBody = document.getElementById('crudModalBody');
   const crudModalCloseBtn = document.getElementById('crudModalCloseBtn');
-  const crudModalCancelBtn= document.getElementById('crudModalCancelBtn');
-  const crudModalSaveBtn  = document.getElementById('crudModalSaveBtn');
+  const crudModalCancelBtn = document.getElementById('crudModalCancelBtn');
+  const crudModalSaveBtn = document.getElementById('crudModalSaveBtn');
 
-  let activeCrudCallback  = null;
-  let currentData         = null;
+  let activeCrudCallback = null;
+  let currentData = null;
 
   // ── Password Visibility Toggle ──────────────────────────────
   if (togglePasswordBtn && loginPassword && togglePasswordIcon) {
@@ -298,7 +298,7 @@ async function initAdmin() {
 
   // ── Dark / Light Theme Manager ─────────────────────────────
   const adminThemeToggle = document.getElementById('adminThemeToggle');
-  const adminThemeIcon   = document.getElementById('adminThemeIcon');
+  const adminThemeIcon = document.getElementById('adminThemeIcon');
 
   function updateThemeUI(isDark) {
     if (isDark) {
@@ -341,10 +341,10 @@ async function initAdmin() {
   }
 
   // ── Mobile Sidebar Toggle ─────────────────────────────────
-  const adminSidebar    = document.getElementById('adminSidebar');
-  const sidebarOverlay  = document.getElementById('sidebarOverlay');
+  const adminSidebar = document.getElementById('adminSidebar');
+  const sidebarOverlay = document.getElementById('sidebarOverlay');
   const sidebarCloseBtn = document.getElementById('sidebarCloseBtn');
-  const toggleBtn       = document.getElementById('mobileSidebarToggle');
+  const toggleBtn = document.getElementById('mobileSidebarToggle');
 
   function openMobileSidebar() {
     adminSidebar.classList.add('active');
@@ -365,7 +365,7 @@ async function initAdmin() {
     });
   }
   if (sidebarCloseBtn) sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
-  if (sidebarOverlay)  sidebarOverlay.addEventListener('click', closeMobileSidebar);
+  if (sidebarOverlay) sidebarOverlay.addEventListener('click', closeMobileSidebar);
 
   function closeMobileSidebarWithAria() {
     closeMobileSidebar();
@@ -374,7 +374,7 @@ async function initAdmin() {
 
   // Patch closeMobileSidebar calls to also update aria
   if (sidebarCloseBtn) sidebarCloseBtn.onclick = closeMobileSidebarWithAria;
-  if (sidebarOverlay)  sidebarOverlay.onclick  = closeMobileSidebarWithAria;
+  if (sidebarOverlay) sidebarOverlay.onclick = closeMobileSidebarWithAria;
 
   // Close sidebar on Escape key
   document.addEventListener('keydown', (e) => {
@@ -767,7 +767,7 @@ async function initAdmin() {
         if (data.profil.stats) {
           safeSetVal('profStatPenduduk', data.profil.stats.totalPenduduk || 4062);
           safeSetVal('profStatKK', data.profil.stats.totalKK || 1363);
-          safeSetVal('profStatLuas', data.profil.stats.luasWilayah || 48.36);
+          safeSetVal('profStatLuas', data.profil.stats.luasWilayah || 202.8);
           safeSetVal('profStatDusun', data.profil.stats.totalDusun || 10);
         }
       }
@@ -803,7 +803,7 @@ async function initAdmin() {
           safeSetVal('batasBarat', data.wilayah.batas.barat || '');
           safeSetVal('batasTimur', data.wilayah.batas.timur || '');
         }
-        safeSetVal('wilayahLuasTotal', data.wilayah.luasTotal || 48.36);
+        safeSetVal('wilayahLuasTotal', data.wilayah.luasTotal || 202.8);
         safeSetVal('wilayahKetinggian', data.wilayah.ketinggian || '± 320 m dpl');
         safeSetVal('wilayahKepadatan', data.wilayah.kepadatan || '± 138.9 jiwa/Ha');
         safeSetVal('wilayahIrigasi', data.wilayah.irigasi || 'Irigasi Teknis');
@@ -1263,7 +1263,7 @@ async function initAdmin() {
         </div>
         <div class="form-group">
           <label>Tanggal</label>
-          <input type="date" id="mBeritaTanggal" class="form-control" value="${new Date().toISOString().slice(0,10)}">
+          <input type="date" id="mBeritaTanggal" class="form-control" value="${new Date().toISOString().slice(0, 10)}">
         </div>
       </div>
       <div class="form-group">
@@ -1372,7 +1372,7 @@ async function initAdmin() {
 
       currentData.profil.stats.totalPenduduk = parseInt(document.getElementById('profStatPenduduk')?.value) || currentData.profil.stats.totalPenduduk || 4062;
       currentData.profil.stats.totalKK = parseInt(document.getElementById('profStatKK')?.value) || currentData.profil.stats.totalKK || 1363;
-      currentData.profil.stats.luasWilayah = parseFloat(document.getElementById('profStatLuas')?.value) || currentData.profil.stats.luasWilayah || 48.36;
+      currentData.profil.stats.luasWilayah = parseFloat(document.getElementById('profStatLuas')?.value) || currentData.profil.stats.luasWilayah || 202.8;
       currentData.profil.stats.totalDusun = parseInt(document.getElementById('profStatDusun')?.value) || currentData.profil.stats.totalDusun || 10;
 
       // Pemerintahan inputs
@@ -1450,7 +1450,7 @@ async function initAdmin() {
       currentData.wilayah.batas.barat = document.getElementById('batasBarat')?.value || currentData.wilayah.batas.barat || '';
       currentData.wilayah.batas.timur = document.getElementById('batasTimur')?.value || currentData.wilayah.batas.timur || '';
 
-      currentData.wilayah.luasTotal = parseFloat(document.getElementById('wilayahLuasTotal')?.value) || currentData.wilayah.luasTotal || 48.36;
+      currentData.wilayah.luasTotal = parseFloat(document.getElementById('wilayahLuasTotal')?.value) || currentData.wilayah.luasTotal || 202.8;
       currentData.wilayah.ketinggian = document.getElementById('wilayahKetinggian')?.value || currentData.wilayah.ketinggian || '± 320 m dpl';
       currentData.wilayah.kepadatan = document.getElementById('wilayahKepadatan')?.value || currentData.wilayah.kepadatan || '± 138.9 jiwa/Ha';
       currentData.wilayah.irigasi = document.getElementById('wilayahIrigasi')?.value || currentData.wilayah.irigasi || 'Irigasi Teknis';
@@ -1497,7 +1497,7 @@ async function initAdmin() {
         ['Kabupaten', data.siteInfo?.kabupaten || 'Magelang'],
         ['Provinsi', data.siteInfo?.provinsi || 'Jawa Tengah'],
         ['Kode Pos', data.siteInfo?.kodePos || '56451'],
-        ['Luas Wilayah Total', `${data.wilayah?.luasTotal || 48.36} Ha`],
+        ['Luas Wilayah Total', `${data.wilayah?.luasTotal || 202.8} Ha`],
         ['Total Penduduk', `${data.pemerintahan?.statistikUtama?.penduduk || 4150} Jiwa`],
         ['Total Kepala Keluarga', `${data.pemerintahan?.statistikUtama?.kk || 1370} KK`],
         ['Alamat Kantor', data.siteInfo?.alamatKantor || ''],
@@ -1612,7 +1612,7 @@ async function initAdmin() {
         XLSX.utils.book_append_sheet(wb, ws8, 'Permohonan Surat');
       }
 
-      const fileName = `Backup_CMS_Desa_Ngawen_${new Date().toISOString().slice(0,10)}.xlsx`;
+      const fileName = `Backup_CMS_Desa_Ngawen_${new Date().toISOString().slice(0, 10)}.xlsx`;
       XLSX.writeFile(wb, fileName);
       showToast(`Berhasil mengunduh backup Excel (.xlsx): ${fileName}`, 'success');
     } catch (err) {
@@ -1719,7 +1719,7 @@ async function initAdmin() {
 
     // Filter list
     const filtered = laporanList.filter(item => {
-      const matchSearch = !searchVal || 
+      const matchSearch = !searchVal ||
         item.trackingCode.toLowerCase().includes(searchVal) ||
         item.nama.toLowerCase().includes(searchVal) ||
         item.isi.toLowerCase().includes(searchVal) ||
@@ -1886,7 +1886,7 @@ async function initAdmin() {
             ` : '<div style="font-size:0.85rem; color:#94a3b8; font-style:italic; margin-top:8px;">Belum ada tanggapan resmi dari desa.</div>'}
           </div>
         `;
-        openCRUDModal('Detail Lengkap Laporan Warga', html, () => {});
+        openCRUDModal('Detail Lengkap Laporan Warga', html, () => { });
       });
     });
 
@@ -2224,7 +2224,7 @@ async function initAdmin() {
 
           <div class="form-group">
             <label>Nomor Surat Resmi Pemdes (Contoh: 470/102/2026/NGW)</label>
-            <input type="text" id="mSuratReqNomor" class="form-control" value="${item.nomorSuratResmi || '470/' + Math.floor(100 + Math.random()*900) + '/2026/NGW'}">
+            <input type="text" id="mSuratReqNomor" class="form-control" value="${item.nomorSuratResmi || '470/' + Math.floor(100 + Math.random() * 900) + '/2026/NGW'}">
           </div>
 
           <div class="form-group">
@@ -2310,7 +2310,7 @@ async function initAdmin() {
                 </div>
               </div>
               <div style="text-align:center; min-width:200px;">
-                <div>Ngawen, ${new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' })}</div>
+                <div>Ngawen, ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
                 <div style="font-weight:bold;">Kepala Desa Ngawen</div>
                 <div style="height:55px;"></div>
                 <div style="font-weight:bold; text-decoration:underline;">${kadesNama}</div>
@@ -2324,7 +2324,7 @@ async function initAdmin() {
           </div>
         `;
 
-        openCRUDModal(`Draft Preview Surat Resmi (${item.requestCode})`, letterHTML, () => {});
+        openCRUDModal(`Draft Preview Surat Resmi (${item.requestCode})`, letterHTML, () => { });
 
         document.getElementById('btnPrintModalLetter')?.addEventListener('click', () => {
           const printWindow = window.open('', '_blank');
@@ -2385,15 +2385,15 @@ async function initAdmin() {
   async function populateUserSettings() {
     const profile = cms.getProfile();
 
-    const profNama    = document.getElementById('profNamaAdmin');
+    const profNama = document.getElementById('profNamaAdmin');
     const profJabatan = document.getElementById('profJabatanAdmin');
-    const profEmail   = document.getElementById('profEmailAdmin');
-    const profNohp    = document.getElementById('profNohpAdmin');
+    const profEmail = document.getElementById('profEmailAdmin');
+    const profNohp = document.getElementById('profNohpAdmin');
 
-    if (profNama)    profNama.value    = profile.namaLengkap || '';
-    if (profJabatan) profJabatan.value = profile.jabatan     || '';
-    if (profEmail)   profEmail.value   = profile.email       || '';
-    if (profNohp)    profNohp.value    = profile.nohp        || '';
+    if (profNama) profNama.value = profile.namaLengkap || '';
+    if (profJabatan) profJabatan.value = profile.jabatan || '';
+    if (profEmail) profEmail.value = profile.email || '';
+    if (profNohp) profNohp.value = profile.nohp || '';
 
     // Pre-fill username from auth
     try {
@@ -2412,7 +2412,7 @@ async function initAdmin() {
           hour: '2-digit', minute: '2-digit'
         });
       }
-    } catch {}
+    } catch { }
 
     // Avatar
     if (profile.avatar) {
@@ -2457,10 +2457,10 @@ async function initAdmin() {
   // -- C. Simpan Profil --
   document.getElementById('btnSaveProfile')?.addEventListener('click', async () => {
     const namaLengkap = document.getElementById('profNamaAdmin')?.value.trim();
-    const jabatan     = document.getElementById('profJabatanAdmin')?.value.trim();
-    const email       = document.getElementById('profEmailAdmin')?.value.trim();
-    const nohp        = document.getElementById('profNohpAdmin')?.value.trim();
-    const avatar      = document.getElementById('avatarPreviewImg')?.src || '';
+    const jabatan = document.getElementById('profJabatanAdmin')?.value.trim();
+    const email = document.getElementById('profEmailAdmin')?.value.trim();
+    const nohp = document.getElementById('profNohpAdmin')?.value.trim();
+    const avatar = document.getElementById('avatarPreviewImg')?.src || '';
 
     if (!namaLengkap) {
       showToast('Nama lengkap tidak boleh kosong!', 'error');
@@ -2477,18 +2477,18 @@ async function initAdmin() {
     pwdInput.addEventListener('input', () => {
       const val = pwdInput.value;
       let score = 0;
-      if (val.length >= 6)  score++;
+      if (val.length >= 6) score++;
       if (val.length >= 10) score++;
       if (/[A-Z]/.test(val)) score++;
       if (/[0-9]/.test(val)) score++;
       if (/[^A-Za-z0-9]/.test(val)) score++;
 
-      const bar   = document.getElementById('pwdStrengthBar');
+      const bar = document.getElementById('pwdStrengthBar');
       const label = document.getElementById('pwdStrengthLabel');
-      const widths  = ['0%', '20%', '40%', '65%', '85%', '100%'];
-      const colors  = ['#e5e7eb', '#ef4444', '#f59e0b', '#eab308', '#22c55e', '#16a34a'];
-      const labels  = ['—', 'Sangat Lemah', 'Lemah', 'Cukup', 'Kuat', 'Sangat Kuat'];
-      const clrs    = ['#94a3b8', '#ef4444', '#f59e0b', '#ca8a04', '#22c55e', '#16a34a'];
+      const widths = ['0%', '20%', '40%', '65%', '85%', '100%'];
+      const colors = ['#e5e7eb', '#ef4444', '#f59e0b', '#eab308', '#22c55e', '#16a34a'];
+      const labels = ['—', 'Sangat Lemah', 'Lemah', 'Cukup', 'Kuat', 'Sangat Kuat'];
+      const clrs = ['#94a3b8', '#ef4444', '#f59e0b', '#ca8a04', '#22c55e', '#16a34a'];
 
       if (bar) { bar.style.width = widths[score]; bar.style.background = colors[score]; }
       if (label) { label.textContent = labels[score]; label.style.color = clrs[score]; }
@@ -2497,7 +2497,7 @@ async function initAdmin() {
 
   document.getElementById('btnTogglePwd')?.addEventListener('click', () => {
     const input = document.getElementById('setNewPassword');
-    const icon  = document.querySelector('#btnTogglePwd i');
+    const icon = document.querySelector('#btnTogglePwd i');
     if (!input) return;
     if (input.type === 'password') {
       input.type = 'text';
@@ -2511,9 +2511,9 @@ async function initAdmin() {
   // -- E. Ganti Username & Password --
   document.getElementById('formChangePassword')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const newUser    = document.getElementById('setNewUsername')?.value.trim();
-    const newPass    = document.getElementById('setNewPassword')?.value.trim();
-    const confPass   = document.getElementById('setConfirmPassword')?.value.trim();
+    const newUser = document.getElementById('setNewUsername')?.value.trim();
+    const newPass = document.getElementById('setNewPassword')?.value.trim();
+    const confPass = document.getElementById('setConfirmPassword')?.value.trim();
 
     if (!newUser || !newPass) {
       showToast('Username dan password tidak boleh kosong!', 'error');
@@ -2534,7 +2534,7 @@ async function initAdmin() {
       return;
     }
 
-    if (document.getElementById('setNewPassword'))    document.getElementById('setNewPassword').value = '';
+    if (document.getElementById('setNewPassword')) document.getElementById('setNewPassword').value = '';
     if (document.getElementById('setConfirmPassword')) document.getElementById('setConfirmPassword').value = '';
     const bar = document.getElementById('pwdStrengthBar');
     const lbl = document.getElementById('pwdStrengthLabel');
@@ -2556,9 +2556,9 @@ async function initAdmin() {
 
     const roleLabels = {
       superadmin: { label: 'Super Admin', color: '#7c3aed', bg: '#ede9fe', border: '#c4b5fd' },
-      admin:      { label: 'Admin',       color: '#0369a1', bg: '#e0f2fe', border: '#7dd3fc' },
-      operator:   { label: 'Operator',    color: '#065f46', bg: '#d1fae5', border: '#6ee7b7' },
-      viewer:     { label: 'Viewer',      color: '#92400e', bg: '#fef3c7', border: '#fcd34d' }
+      admin: { label: 'Admin', color: '#0369a1', bg: '#e0f2fe', border: '#7dd3fc' },
+      operator: { label: 'Operator', color: '#065f46', bg: '#d1fae5', border: '#6ee7b7' },
+      viewer: { label: 'Viewer', color: '#92400e', bg: '#fef3c7', border: '#fcd34d' }
     };
 
     users.forEach(user => {
@@ -2571,9 +2571,9 @@ async function initAdmin() {
         <td>
           <div style="display:flex; align-items:center; gap:10px;">
             ${user.avatar
-              ? `<img src="${user.avatar}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid var(--admin-border);">`
-              : `<div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#0f3822,#1a5c38); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.75rem; color:#fff; flex-shrink:0;">${initials}</div>`
-            }
+          ? `<img src="${user.avatar}" style="width:36px; height:36px; border-radius:50%; object-fit:cover; border:2px solid var(--admin-border);">`
+          : `<div style="width:36px; height:36px; border-radius:50%; background:linear-gradient(135deg,#0f3822,#1a5c38); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.75rem; color:#fff; flex-shrink:0;">${initials}</div>`
+        }
             <div>
               <div style="font-weight:700; font-size:0.9rem;">${user.namaLengkap || '-'}</div>
               <div style="font-size:0.75rem; color:var(--admin-muted);">${user.jabatan || '-'}</div>
@@ -2589,8 +2589,8 @@ async function initAdmin() {
         <td style="font-size:0.85rem;">${user.email || '<span style="color:#94a3b8;">-</span>'}</td>
         <td>
           <span style="font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:20px; ${isActive
-            ? 'background:#d1fae5; color:#065f46; border:1px solid #6ee7b7;'
-            : 'background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;'}">
+          ? 'background:#d1fae5; color:#065f46; border:1px solid #6ee7b7;'
+          : 'background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;'}">
             ${isActive ? '<i class="fa-solid fa-circle" style="font-size:0.5rem;"></i> Aktif' : '<i class="fa-solid fa-circle" style="font-size:0.5rem;"></i> Nonaktif'}
           </span>
         </td>
@@ -2642,9 +2642,9 @@ async function initAdmin() {
               <label>Role / Hak Akses</label>
               <select id="mUserRole" class="form-control">
                 <option value="superadmin" ${user.role === 'superadmin' ? 'selected' : ''}>Super Admin</option>
-                <option value="admin"      ${user.role === 'admin'      ? 'selected' : ''}>Admin</option>
-                <option value="operator"   ${user.role === 'operator'   ? 'selected' : ''}>Operator</option>
-                <option value="viewer"     ${user.role === 'viewer'     ? 'selected' : ''}>Viewer</option>
+                <option value="admin"      ${user.role === 'admin' ? 'selected' : ''}>Admin</option>
+                <option value="operator"   ${user.role === 'operator' ? 'selected' : ''}>Operator</option>
+                <option value="viewer"     ${user.role === 'viewer' ? 'selected' : ''}>Viewer</option>
               </select>
             </div>
             <div class="form-group">
@@ -2657,10 +2657,10 @@ async function initAdmin() {
         openCRUDModal(`Edit Pengguna: ${user.username}`, html, async () => {
           const changes = {
             namaLengkap: document.getElementById('mUserNama').value.trim(),
-            jabatan:     document.getElementById('mUserJabatan').value.trim(),
-            username:    document.getElementById('mUserUsername').value.trim(),
-            email:       document.getElementById('mUserEmail').value.trim(),
-            role:        document.getElementById('mUserRole').value
+            jabatan: document.getElementById('mUserJabatan').value.trim(),
+            username: document.getElementById('mUserUsername').value.trim(),
+            email: document.getElementById('mUserEmail').value.trim(),
+            role: document.getElementById('mUserRole').value
           };
           const pwd = document.getElementById('mUserPassword').value.trim();
           if (pwd) changes.password = pwd;
@@ -2734,12 +2734,12 @@ async function initAdmin() {
     `;
 
     openCRUDModal('Tambah Pengguna CMS Baru', html, async () => {
-      const nama     = document.getElementById('mUserNama').value.trim();
+      const nama = document.getElementById('mUserNama').value.trim();
       const username = document.getElementById('mUserUsername').value.trim();
       const password = document.getElementById('mUserPassword').value.trim();
-      const jabatan  = document.getElementById('mUserJabatan').value.trim();
-      const email    = document.getElementById('mUserEmail').value.trim();
-      const role     = document.getElementById('mUserRole').value;
+      const jabatan = document.getElementById('mUserJabatan').value.trim();
+      const email = document.getElementById('mUserEmail').value.trim();
+      const role = document.getElementById('mUserRole').value;
 
       if (!nama || !username || !password) {
         showToast('Nama, username, dan password wajib diisi!', 'error');
@@ -2760,7 +2760,7 @@ async function initAdmin() {
   // -- H. Login History --
   async function renderLoginHistory() {
     const container = document.getElementById('loginHistoryList');
-    const countEl   = document.getElementById('sessionLoginCount');
+    const countEl = document.getElementById('sessionLoginCount');
     if (!container) return;
 
     const history = await cms.getLoginHistory();
@@ -2773,8 +2773,8 @@ async function initAdmin() {
 
     container.innerHTML = history.map(h => {
       const d = new Date(h.waktu);
-      const waktuFmt = d.toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric' }) +
-        ' ' + d.toLocaleTimeString('id-ID', { hour:'2-digit', minute:'2-digit' });
+      const waktuFmt = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) +
+        ' ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
       const isBerhasil = h.status === 'Berhasil';
       return `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:10px 14px; background:var(--admin-bg); border:1px solid var(--admin-border); border-radius:8px; flex-wrap:wrap; gap:8px;">
@@ -2790,8 +2790,8 @@ async function initAdmin() {
           </div>
           <span style="font-size:0.75rem; font-weight:700; padding:3px 8px; border-radius:12px;
             ${isBerhasil
-              ? 'background:#d1fae5; color:#065f46; border:1px solid #6ee7b7;'
-              : 'background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;'}">
+          ? 'background:#d1fae5; color:#065f46; border:1px solid #6ee7b7;'
+          : 'background:#fee2e2; color:#991b1b; border:1px solid #fca5a5;'}">
             ${h.status}
           </span>
         </div>

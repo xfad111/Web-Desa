@@ -73,6 +73,7 @@ document.addEventListener('click', (e) => {
 });
 
 async function initPortal() {
+  let cmsData = null;
   let potensiChartInstance = null;
   let landUseChartInstance = null;
 
@@ -120,7 +121,7 @@ async function initPortal() {
   // Load & Render Dynamic Content from CMS Engine (Safely in try-catch)
   if (window.cmsEngine) {
     try {
-      const cmsData = await window.cmsEngine.loadData();
+      cmsData = await window.cmsEngine.loadData();
       if (cmsData) {
         // 0. Branding: Logo Header
         if (cmsData.themeConfig) {
@@ -182,7 +183,7 @@ async function initPortal() {
           if (statCards.length >= 4) {
             if (statCards[0].querySelector('.hero-stat-number')) statCards[0].querySelector('.hero-stat-number').innerText = (cmsData.profil.stats.totalPenduduk || 4062).toLocaleString('id-ID');
             if (statCards[1].querySelector('.hero-stat-number')) statCards[1].querySelector('.hero-stat-number').innerText = (cmsData.profil.stats.totalKK || 1363).toLocaleString('id-ID');
-            if (statCards[2].querySelector('.hero-stat-number')) statCards[2].querySelector('.hero-stat-number').innerText = cmsData.profil.stats.luasWilayah || 48.36;
+            if (statCards[2].querySelector('.hero-stat-number')) statCards[2].querySelector('.hero-stat-number').innerText = cmsData.profil.stats.luasWilayah || 202.8;
             if (statCards[3].querySelector('.hero-stat-number')) statCards[3].querySelector('.hero-stat-number').innerText = cmsData.profil.stats.totalDusun || 10;
           }
         }
@@ -706,7 +707,7 @@ async function initPortal() {
       let isFloat = false;
 
       if (rawText.includes('.') && rawText.split('.')[1]?.length === 2) {
-        // Floating point number (e.g., 48.36)
+        // Floating point number (e.g., 202.8)
         targetVal = parseFloat(rawText);
         isFloat = true;
       } else {
@@ -911,7 +912,7 @@ async function initPortal() {
       }
     ];
 
-    const locationsData = (cmsData && cmsData.wilayah && cmsData.wilayah.lokasiPeta) ? cmsData.wilayah.lokasiPeta : defaultLocations;
+    const locationsData = (typeof cmsData !== 'undefined' && cmsData && cmsData.wilayah && cmsData.wilayah.lokasiPeta) ? cmsData.wilayah.lokasiPeta : defaultLocations;
 
     // Create & Add Markers
     locationsData.forEach(loc => {
@@ -1198,7 +1199,7 @@ async function initPortal() {
             }
           });
         } catch (e) {
-          renderSvgDonut(container, '48.36', 'Hektar', [
+          renderSvgDonut(container, '', 'Hektar', [
             { pct: lahSawah, color: '#22c55e' },
             { pct: lahPemukiman, color: '#fbbf24' },
             { pct: lahFasum, color: '#0284c7' },
@@ -1206,7 +1207,7 @@ async function initPortal() {
           ]);
         }
       } else {
-        renderSvgDonut(container, '48.36', 'Hektar', [
+        renderSvgDonut(container, '202.8', 'Hektar', [
           { pct: lahSawah, color: '#22c55e' },
           { pct: lahPemukiman, color: '#fbbf24' },
           { pct: lahFasum, color: '#0284c7' },
@@ -2205,7 +2206,7 @@ const UMKM_DATA = [
     category: "Warung & Toko",
     filterKey: "warung",
     desc: "Warung makan keluarga menyajikan masakan dusun tradisional & minuman segar.",
-    mapsUrl: "https://maps.app.goo.gl/USsMUPHYYiZvEkyy6",
+    mapsUrl: "https://maps.app.goo.gl/MaBnHAbS788f78dd7",
     lat: -7.6035,
     lng: 110.2685,
     icon: "fa-shop",
@@ -2280,7 +2281,7 @@ const UMKM_DATA = [
     category: "Kuliner & Jajanan",
     filterKey: "kuliner",
     desc: "Produksi kue pastel gurih renyah isian bihun, telur & sayur segar pesanan kue basah.",
-    mapsUrl: "https://maps.app.goo.gl/w9Sm3CV23ro7YfAm6",
+    mapsUrl: "https://maps.app.goo.gl/rnVVRaULxWpeSbip7",
     lat: -7.6022,
     lng: 110.2735,
     icon: "fa-chart-pie",
@@ -2310,7 +2311,7 @@ const UMKM_DATA = [
     category: "Kuliner & Jajanan",
     filterKey: "kuliner",
     desc: "Masakan olahan daun talas/singkong isi kelapa & parutan teri kuah santan pedas.",
-    mapsUrl: "https://maps.app.goo.gl/JGQgBU7WfvNuzEZr5",
+    mapsUrl: "https://maps.app.goo.gl/C8VqaPikDDYdJRgg6",
     lat: -7.6002,
     lng: 110.2672,
     icon: "fa-mortar-pestle",
