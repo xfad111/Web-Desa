@@ -459,6 +459,19 @@ class CMSEngine {
     });
   }
 
+  // Direct Google Drive Backup Sync (Browser Client-side)
+  _sendToGoogleDrive(type, data) {
+    const scriptUrl = 'https://script.google.com/macros/s/1U-7voZdOpiAwoZdXZ98Orts92vCT1A7OlIDs0wk7r8hMQjlDzPMwOqro/exec';
+    try {
+      fetch(scriptUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ type, data })
+      }).catch(() => {});
+    } catch (e) {}
+  }
+
   // Report / Pengaduan Helpers
   async addLaporan(reportData) {
     // 1. Try posting to backend REST API
@@ -476,6 +489,7 @@ class CMSEngine {
           this.data.laporan.unshift(json.report);
           this.saveToLocalStorage(this.data);
           this.broadcastLocalEvent('LAPORAN_CREATED', json.report);
+          this._sendToGoogleDrive('laporan', json.report);
           return json.report;
         }
       }
@@ -507,6 +521,7 @@ class CMSEngine {
     this.data.laporan.unshift(newReport);
     await this.saveData(this.data);
     this.broadcastLocalEvent('LAPORAN_CREATED', newReport);
+    this._sendToGoogleDrive('laporan', newReport);
     return newReport;
   }
 
@@ -527,6 +542,7 @@ class CMSEngine {
           this.data.suratRequests.unshift(json.request);
           this.saveToLocalStorage(this.data);
           this.broadcastLocalEvent('SURAT_REQUEST_CREATED', json.request);
+          this._sendToGoogleDrive('surat', json.request);
           return json.request;
         }
       }
@@ -562,6 +578,7 @@ class CMSEngine {
     this.data.suratRequests.unshift(newRequest);
     await this.saveData(this.data);
     this.broadcastLocalEvent('SURAT_REQUEST_CREATED', newRequest);
+    this._sendToGoogleDrive('surat', newRequest);
     return newRequest;
   }
 
