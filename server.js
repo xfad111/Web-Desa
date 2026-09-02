@@ -172,6 +172,38 @@ function appendSecurityLog(entry) {
   fs.writeFileSync(LOG_PATH, JSON.stringify(logs, null, 2), 'utf8');
 }
 
+// ── Forward data ke Google Drive via Apps Script ──────────────
+const GOOGLE_SCRIPT_URL = process.env.GOOGLE_SCRIPT_URL || '';
+
+function forwardToGoogleDrive(type, data) {
+  if (!GOOGLE_SCRIPT_URL) return; // skip jika URL belum dikonfigurasi
+  const https = require('https');
+  const http  = require('http');
+  const payload = JSON.stringify({ type, data });
+  try {
+    const url = new URL(GOOGLE_SCRIPT_URL);
+    const options = {
+      hostname: url.hostname,
+      path: url.pathname + url.search,
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(payload)
+      }
+    };
+    const lib = url.protocol === 'https:' ? https : http;
+    const req = lib.request(options, (res) => {
+      // fire-and-forget: log status saja
+      console.log(`[Google Drive] Forward ${type} → HTTP ${res.statusCode}`);
+    });
+    req.on('error', (e) => console.warn('[Google Drive] Forward error:', e.message));
+    req.write(payload);
+    req.end();
+  } catch (e) {
+    console.warn('[Google Drive] URL tidak valid:', e.message);
+  }
+}
+
 // ============================================================
 //  MIDDLEWARE — Verify JWT Token
 // ============================================================
@@ -573,6 +605,9 @@ app.post('/api/laporan', (req, res) => {
   appendSecurityLog({ type: 'LAPORAN_CREATED', trackingCode, nama: newReport.nama, ip: req.ip });
   broadcastRealtimeEvent('LAPORAN_CREATED', newReport);
 
+  // Forward ke Google Drive (fire-and-forget)
+  forwardToGoogleDrive('laporan', newReport);
+
   res.json({ success: true, report: newReport });
 });
 
@@ -620,6 +655,9 @@ app.post('/api/surat-request', (req, res) => {
 
   appendSecurityLog({ type: 'SURAT_REQUEST_CREATED', requestCode, nama: newRequest.nama, ip: req.ip });
   broadcastRealtimeEvent('SURAT_REQUEST_CREATED', newRequest);
+
+  // Forward ke Google Drive (fire-and-forget)
+  forwardToGoogleDrive('surat', newRequest);
 
   res.json({ success: true, request: newRequest });
 });

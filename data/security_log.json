@@ -3,6 +3,214 @@
     "type": "UI_CLICK",
     "page": "PUBLIC",
     "tag": "button",
+    "elementId": "desktopThemeToggleBtn",
+    "label": "\"Mode Terang\"",
+    "timestamp": "2026-09-02T06:40:09.051Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Dashboard\"",
+    "timestamp": "2026-09-02T06:31:55.809Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Laporan & Pengaduan\"",
+    "timestamp": "2026-09-02T06:31:55.004Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Pengaturan & Backup\"",
+    "timestamp": "2026-09-02T06:26:08.848Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Pengaturan User\"",
+    "timestamp": "2026-09-02T06:26:02.287Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Kontak & Medsos\"",
+    "timestamp": "2026-09-02T06:25:56.196Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"UMKM & Peta Usaha\"",
+    "timestamp": "2026-09-02T06:25:50.129Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Poin Penting Peta Desa\"",
+    "timestamp": "2026-09-02T06:25:43.763Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Demografi & Statistik\"",
+    "timestamp": "2026-09-02T06:25:37.579Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Dokumen Perdes & JDIH\"",
+    "timestamp": "2026-09-02T06:25:29.428Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Transparansi APBDes\"",
+    "timestamp": "2026-09-02T06:25:22.933Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Berita & Pengumuman\"",
+    "timestamp": "2026-09-02T06:25:16.795Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Wilayah & Dusun\"",
+    "timestamp": "2026-09-02T06:25:10.796Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Kelembagaan & Kelompok\"",
+    "timestamp": "2026-09-02T06:25:05.951Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Potensi & Wisata\"",
+    "timestamp": "2026-09-02T06:25:00.901Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Perangkat Desa\"",
+    "timestamp": "2026-09-02T06:24:54.417Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Profil & Visi Misi\"",
+    "timestamp": "2026-09-02T06:24:49.245Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Tampilan & Branding\"",
+    "timestamp": "2026-09-02T06:24:42.063Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Layanan & Surat Digital\"",
+    "timestamp": "2026-09-02T06:24:36.509Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "",
+    "label": "\"Laporan & Pengaduan\"",
+    "timestamp": "2026-09-02T06:24:31.167Z"
+  },
+  {
+    "type": "LOGIN_SUCCESS",
+    "username": "admin",
+    "ip": "::1",
+    "timestamp": "2026-09-02T06:24:22.840Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "button",
+    "elementId": "submitLoginBtn",
+    "label": "\"Masuk Ke Panel CMS\"",
+    "timestamp": "2026-09-02T06:24:22.668Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "input",
+    "elementId": "loginPassword",
+    "label": "Ubah [loginPassword]",
+    "detail": "***",
+    "timestamp": "2026-09-02T06:24:22.647Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "input",
+    "elementId": "loginPassword",
+    "label": "#loginPassword",
+    "timestamp": "2026-09-02T06:24:18.099Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "input",
+    "elementId": "loginUsername",
+    "label": "Ubah [loginUsername]",
+    "detail": "admin",
+    "timestamp": "2026-09-02T06:24:18.078Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "ADMIN",
+    "tag": "input",
+    "elementId": "loginUsername",
+    "label": "#loginUsername",
+    "timestamp": "2026-09-02T06:24:13.428Z"
+  },
+  {
+    "type": "UI_CLICK",
+    "page": "PUBLIC",
+    "tag": "button",
     "elementId": "",
     "label": "\"Kelompok\"",
     "timestamp": "2026-08-26T01:06:09.543Z"
@@ -1386,213 +1594,5 @@
     "elementId": "",
     "label": "\"Kontak & Medsos\"",
     "timestamp": "2026-08-25T12:21:32.924Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Poin Penting Peta Desa\"",
-    "timestamp": "2026-08-25T12:21:27.395Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Demografi & Statistik\"",
-    "timestamp": "2026-08-25T12:21:21.876Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Dokumen Perdes & JDIH\"",
-    "timestamp": "2026-08-25T12:21:15.764Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Transparansi APBDes\"",
-    "timestamp": "2026-08-25T12:21:08.060Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Dokumen Perdes & JDIH\"",
-    "timestamp": "2026-08-25T12:21:07.556Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Poin Penting Peta Desa\"",
-    "timestamp": "2026-08-25T12:21:06.708Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Demografi & Statistik\"",
-    "timestamp": "2026-08-25T12:21:06.156Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Dokumen Perdes & JDIH\"",
-    "timestamp": "2026-08-25T12:21:05.620Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Transparansi APBDes\"",
-    "timestamp": "2026-08-25T12:21:05.118Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Wilayah & Dusun\"",
-    "timestamp": "2026-08-25T12:21:03.132Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Kelembagaan & Kelompok\"",
-    "timestamp": "2026-08-25T12:21:02.507Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Wilayah & Dusun\"",
-    "timestamp": "2026-08-25T12:21:01.667Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Berita & Pengumuman\"",
-    "timestamp": "2026-08-25T12:21:00.965Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Transparansi APBDes\"",
-    "timestamp": "2026-08-25T12:21:00.293Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Wilayah & Dusun\"",
-    "timestamp": "2026-08-25T12:20:59.404Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Demografi & Statistik\"",
-    "timestamp": "2026-08-25T12:18:34.284Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Poin Penting Peta Desa\"",
-    "timestamp": "2026-08-25T12:18:33.780Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Kontak & Medsos\"",
-    "timestamp": "2026-08-25T12:18:33.253Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Pengaturan User\"",
-    "timestamp": "2026-08-25T12:18:31.115Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Kontak & Medsos\"",
-    "timestamp": "2026-08-25T12:18:30.365Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Poin Penting Peta Desa\"",
-    "timestamp": "2026-08-25T12:17:43.228Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Demografi & Statistik\"",
-    "timestamp": "2026-08-25T12:17:42.900Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Berita & Pengumuman\"",
-    "timestamp": "2026-08-25T12:17:42.315Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Dokumen Perdes & JDIH\"",
-    "timestamp": "2026-08-25T12:17:42.012Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Demografi & Statistik\"",
-    "timestamp": "2026-08-25T12:17:41.540Z"
-  },
-  {
-    "type": "UI_CLICK",
-    "page": "ADMIN",
-    "tag": "button",
-    "elementId": "",
-    "label": "\"Poin Penting Peta Desa\"",
-    "timestamp": "2026-08-25T12:17:40.931Z"
   }
 ]
